@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbearia Ottoni, em Vespasiano</title>
+<meta name="description" content="Corte, barba e barboterapia em Vespasiano, MG. Veja os barbeiros, os cortes e os preços, e agende seu horário.">
+<meta name="theme-color" content="#F5E6C1">
+<meta property="og:title" content="Barbearia Ottoni">
+<meta property="og:description" content="Estilo não é detalhe. É identidade.">
+<meta property="og:type" content="website">
+<!-- prévia do link no WhatsApp: o endereço tem de ser completo. Mudou de endereço, mude aqui -->
+<meta property="og:image" content="https://noisefold.github.io/barbearia-ottoni/versao-1/imagens/previa.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<style>
+@font-face{font-family:Titulo;src:url(fontes/sofia-sans-extra-condensed-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Texto;src:url(fontes/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Texto;src:url(fontes/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+
+/* Dois campos: palha e tinta. O ouro só marca o time e a escolha: cartas, quadra e o pedido. */
+:root{
+  --palha:#F5E6C1; --tinta:#0E1418; --palha-2:#BDB08C; --tinta-2:#4C4A3C; --ouro:#DDB25A; --palha-3:#7E6118; --linha:#E3C687;
+  --m:18px; --barra:64px; --curva:cubic-bezier(.2,0,0,1);
+  --t:calc((100vw - 2*var(--m))/3.82);        /* título: "É identidade." ocupa a largura */
+  --p1:17px; --p2:23px; --p3:30px; --p4:40px; --p5:54px; --p6:72px;   /* razão 1,333 */
+  --pe:calc(var(--barra) + env(safe-area-inset-bottom,0px)); --sobra:calc(100lvh - 100svh);   /* sobra = o que a barra do navegador devolve ao encolher */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:0;overflow-x:clip}
+body{background:var(--palha);color:var(--tinta);font:400 var(--p1)/1.45 Texto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:none}
+a,button,select{color:inherit;font:inherit;background:none;border:0;border-radius:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{text-decoration:none} button,select{cursor:pointer} ul{list-style:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3,.voz{font:800 var(--t)/.8 Titulo,Impact,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.tinta{background:var(--tinta);color:var(--palha)}
+.fala{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em;text-decoration-skip-ink:none;min-height:44px;display:inline-flex;align-items:center}
+.grito{font:800 var(--p3)/1 Titulo,Impact,sans-serif;letter-spacing:-.01em;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.18em;white-space:nowrap;text-decoration-skip-ink:none;min-height:44px;display:inline-flex;align-items:center}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pular{position:fixed;left:0;top:0;z-index:30;padding:14px var(--m);transform:translateY(-110%)} .pular:focus{transform:none}
+section{position:relative;overflow-x:clip}
+
+/* ---------- filme: um plano só. A parede é palha, o balcão é tinta e nunca sai do lugar ---------- */
+.filme{--bal:max(162px,calc(var(--t) + 62px));--tt:58px;--lt:2.9;--ca:min(44vw,25cqh);--vao:10px;--tw:min(calc(100cqw - 2*var(--m)),calc(var(--ca)*2.1 + 2*var(--vao)))}
+.marco{position:absolute;left:0;width:1px;height:1px}
+.palco{position:sticky;top:0;height:100lvh;min-height:480px;display:flex;flex-direction:column;overflow:clip}
+.parede{flex:1;min-height:0;position:relative;container-type:size;overflow:clip;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.balcao{position:relative;z-index:5;height:calc(var(--bal) + var(--pe) + var(--sobra));flex:none}
+.topo,.nomes,.painel{transition:opacity .16s linear,visibility 0s .16s;opacity:0;visibility:hidden}
+[data-ato=capa] .na-capa,[data-ato=barbeiro] .no-barbeiro,[data-ato=corte] .no-corte{opacity:1;visibility:visible;transition:opacity .2s linear .16s}
+.topo{position:absolute;z-index:4;inset:0 0 auto;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:10px var(--m) 0;line-height:1.2}
+.topo img{width:80px;height:auto;grid-row:1/3} .topo b{font-weight:600;align-self:end} .topo span{align-self:start}
+.quadra{position:absolute;left:0;top:0;height:100%;fill:none;stroke:var(--linha);will-change:transform;pointer-events:none}
+.nomes{position:absolute;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;padding:6px var(--m) 0}
+.nomes button{font-weight:600;min-height:44px;position:relative;white-space:nowrap}
+.nomes button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:4px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .2s var(--curva)}
+[aria-current=true]::after{transform:none!important}
+.so-largo{display:none}
+.camada{position:absolute;inset:0;will-change:transform;pointer-events:none}
+
+.detalhe{position:absolute;left:var(--m);font-size:min(calc((100cqw - 2*var(--m))/var(--lt)),calc((100cqh - var(--tt) - 2*var(--ca) - 3*var(--vao))/1.68));bottom:calc(2*var(--ca) + 3*var(--vao) + .04em);white-space:nowrap;will-change:transform}
+/* a escalação: cinco cartas em formação. Ouro em cima, tinta embaixo, um corte de navalha no canto */
+.time{position:absolute;left:0;right:0;bottom:var(--vao);width:var(--tw);margin-inline:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:var(--vao)}
+.carta{position:relative;text-align:left;height:var(--ca);grid-column:span 2;perspective:900px;container-type:size;will-change:transform} .carta:first-child{grid-column:2/4}
+.carta span{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .2s var(--curva)} .time:not(.pronto) .carta span{animation:vira .55s var(--curva) calc(.25s + var(--i)*.13s) both} @keyframes vira{from{transform:rotateY(180deg)}}
+.carta i{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--ouro);--k:14cqw;clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% var(--k),100% 100%,var(--k) 100%,0 calc(100% - var(--k)));font-style:normal}
+/* o Safari mostra o avesso mesmo com backface-visibility: a opacidade troca o lado quando a carta está de perfil (20% do tempo, nesta curva) */
+.carta .verso{transform:rotateY(180deg);opacity:0} .time:not(.pronto) .carta :is(.verso,.frente){animation:.55s linear calc(.25s + var(--i)*.13s) both} .time:not(.pronto) .carta .verso,.carta[aria-pressed=true] .verso{animation-name:avesso} .time:not(.pronto) .carta .frente,.carta[aria-pressed=true] .frente{animation-name:direito} .carta[aria-pressed=true] :is(.verso,.frente){animation-duration:.5s;animation-timing-function:linear}
+@keyframes avesso{0%,20%{opacity:1} 20.01%,to{opacity:0}} @keyframes direito{0%,20%{opacity:0} 20.01%,to{opacity:1}} .carta .verso svg{width:100%;height:100%;display:block}
+.carta img{position:absolute;top:8cqh;left:50%;height:calc(max(52cqw,33cqh)*4.67*var(--e));width:auto;transform:translateX(calc(var(--c)*-100%))}
+.carta b{position:absolute;inset:auto 0 0;height:27cqh;display:flex;align-items:center;justify-content:center;background:var(--tinta);color:var(--palha);font:800 27cqw/1 Titulo,Impact,sans-serif;letter-spacing:-.01em;padding-bottom:.06em}
+@media (hover:hover){.carta:hover span{transform:translateY(-8px)}}
+.time.escolhido .frente{background:var(--palha-2)} .time.escolhido [aria-pressed=true] .frente{background:var(--ouro)} .carta[aria-pressed=true] span{animation:revira .5s var(--curva);transform:translateY(-8px)} @keyframes revira{from{transform:rotateY(180deg)}}
+.pessoa .voz{position:absolute;left:var(--m);white-space:nowrap;font-size:min(calc((100cqw - 2*var(--m))/var(--l)),calc(50cqh - 82px));will-change:transform}
+.pessoa .voz{bottom:calc(70cqh - .2em)}
+.pessoa .corpo{position:absolute;inset:0;will-change:transform;}
+.pessoa img{position:absolute;left:50%;height:calc(74cqh*var(--e)/var(--r));width:auto;bottom:calc(74cqh*var(--e)/var(--r)*(var(--r) - 1));transform:translateX(-50%)}
+/* cortes: os nomes rolam por trás de uma faixa de ouro parada; o que está nela é o escolhido */
+.rolo{position:absolute;inset:0 0 calc(2*var(--ca) + 3*var(--vao));overflow:clip;pointer-events:none;--lh:max(44px,calc((100cqh - 2*var(--ca) - 3*var(--vao))/3));font-size:min(calc((100cqw - 2*var(--m) - 12px)/var(--l,5.8)),calc(var(--lh)*.94))}
+.faixa{position:absolute;left:0;right:var(--m);top:50%;height:var(--lh);margin-top:calc(var(--lh)/-2);background:var(--ouro);--k:14px;clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% var(--k),100% 100%,0 100%);will-change:transform}
+.lista{position:absolute;left:0;top:50%;will-change:transform}
+.lista button{display:flex;align-items:center;height:var(--lh);padding:.05em 0 0 var(--m);font:800 1em/1 Titulo,Impact,sans-serif;letter-spacing:-.02em;white-space:nowrap;color:var(--palha-3);transition:color .2s var(--curva)} .lista button[aria-current=true]{color:var(--tinta)}
+[data-ato=corte] .lista button{pointer-events:auto}
+.painel{position:absolute;inset:0 0 auto;height:var(--bal);display:flex;flex-direction:column;justify-content:space-between}
+.identidade{padding:calc(var(--t)*.2) var(--m) 0;white-space:nowrap}
+/* célula: o contato inteiro é o alvo, com o dado à vista. Inverte o campo quando o cursor chega */
+.cels{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:2px solid}
+.cel{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:10px var(--m);white-space:nowrap;transition:background-color .2s var(--curva),color .2s var(--curva)} .cel+.cel{border-left:2px solid var(--palha)}
+.cel b{font:800 var(--pc,26px)/1 Titulo,Impact,sans-serif;letter-spacing:-.01em} .cel span{display:none}
+.ouro{background:var(--ouro);color:var(--tinta)}
+@media (hover:hover){.cel:hover{background:var(--palha);color:var(--tinta)}}
+.valores{padding:14px var(--m) 0}
+.valores{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between}
+.valores div{display:flex;flex-direction:column-reverse}
+.valor{font:800 var(--p6)/.8 Titulo,Impact,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.valor .n{display:inline-block} .valor small{font-size:.36em;letter-spacing:0;vertical-align:1.02em;margin-right:.14em}
+.valores dt{margin-top:8px}
+.linha{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+.dupla .valor{font-size:var(--pd,54px);line-height:.94} .dupla dt{margin-top:6px} .dupla i{font-style:normal;font-size:.6em;margin:0 .16em}
+
+/* ---------- preços ---------- */
+.precos{padding:72px var(--m) 72px}
+.trio{width:100%;border-collapse:collapse;margin-top:48px;table-layout:fixed}
+.trio th{text-align:left;font-weight:600}
+.trio thead th{padding:0 12px 12px 0;vertical-align:bottom;line-height:1.25} .trio thead tr{border-bottom:4px solid}
+.trio tbody th{padding:20px 0 6px;font-weight:400}
+.trio td{padding-bottom:16px;position:relative}
+.trio td::after,.grupos li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:left;transition:transform .7s var(--curva)} .trio td+td::after{transition-delay:.12s} .trio td+td+td::after{transition-delay:.24s}
+.espera td::after,li.espera::after{transform:scaleX(0)}
+.grupos{margin-top:64px;display:grid;gap:56px}
+.grupos h3{font-size:var(--p5);line-height:.9;padding-bottom:12px;border-bottom:4px solid}
+.grupos li{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0 9px;position:relative}
+.grupos b{font:800 var(--p3)/1 Titulo,Impact,sans-serif}
+.grupos b small{font-size:.6em;margin-right:.2em}
+
+/* ---------- clube ---------- */
+.clube{padding:72px var(--m) 88px}
+.clube h2{font-size:calc((100vw - 2*var(--m))/2.72)}
+.clube p{margin-top:32px;max-width:26em;text-wrap:pretty}
+.planos{margin-top:48px;border-top:4px solid}
+.planos a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;padding:18px 0 14px;border-bottom:1px solid} .planos em{font-style:normal;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
+.planos b{display:block;font:800 var(--p4)/.95 Titulo,Impact,sans-serif;letter-spacing:-.01em}
+.planos span{flex:0 0 100%;text-wrap:balance;margin-top:6px;color:var(--palha-2)}
+.poste{display:none;position:absolute;top:0;bottom:0;right:0;width:26vw;overflow:hidden;background:var(--palha)}
+.poste svg{position:absolute;left:0;top:-120%;width:100%;height:340%;will-change:transform}
+
+/* ---------- o poste de barbeiro deitado: gira quando a página anda ---------- */
+.deitado{overflow:hidden;height:26vw;max-height:20svh;margin-bottom:-1px} .deitado svg{display:block;height:100%;will-change:transform}
+
+/* ---------- chegada: o piso da loja é o campo de tinta e a câmera entra pela porta ---------- */
+.chegada{height:calc(136svh + 100lvh)}
+.chegada h2{position:absolute;left:var(--m);top:44px;will-change:transform}
+.solo{position:absolute;inset:0;visibility:hidden} .piso{top:auto;height:calc(var(--pe) + var(--sobra) + var(--ch)*.404)} .chegada{--ch:min(62svh,120vw)}
+.camera{position:absolute;bottom:calc(var(--pe) + var(--sobra));left:0;height:var(--ch);width:calc(var(--ch)*1.4557);transform-origin:0 0;will-change:transform}
+.camera::before{content:"";position:absolute;left:-300vw;width:900vw;top:59.6%;height:400%;background:var(--tinta)}
+.camera::after{content:"";position:absolute;left:-300vw;width:calc(300vw + 4.4%);top:59.35%;height:1.2%;background:var(--tinta)}
+.camera img{position:relative;width:100%;height:100%}
+.porta{position:absolute;left:32.6%;top:33.8%;width:7.5%;height:33.6%;background:var(--tinta);opacity:0}
+.palavras{position:absolute;left:var(--m);bottom:calc(var(--pe) + var(--sobra) + 28px);color:var(--palha);font-size:min(calc((100vw - 2*var(--m))/2.72),24svh);white-space:nowrap} .palavras span{display:block;visibility:hidden;will-change:transform,opacity}
+.dentro{padding:24px var(--m) calc(var(--pe) + 36px);margin-top:-1px}
+.semana{margin-top:20px;border-top:4px solid}
+.semana div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid;padding:12px 0 10px;color:var(--palha-2)}
+.semana dd{font:800 var(--p3)/1 Titulo,Impact,sans-serif}
+.semana .hoje{color:var(--palha)} .semana .hoje dt{font-weight:600} .semana .hoje dt::before{content:"Hoje, "}
+.aviso{margin-top:16px;font-weight:600}
+.dentro .onde{margin-top:0} .dentro .cels{margin:32px calc(var(--m)*-1) 0;border-bottom:2px solid}
+.dentro .nota{margin-top:40px;color:var(--palha-2)}
+
+/* ---------- barra: agendar sempre à mão, sempre no campo oposto ---------- */
+.barra{position:fixed;z-index:10;inset:auto 0 0;display:flex;height:var(--pe);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--palha);color:var(--tinta);transition:background-color .2s var(--curva),color .2s var(--curva)}
+.barra.na-palha{background:var(--tinta);color:var(--palha)}
+.barra>*{display:flex;align-items:center;padding-inline:var(--m)}
+.barra .agendar{flex:1;font:800 34px/1 Titulo,Impact,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.barra .abre{font-weight:600;border-left:2px solid}
+.barra nav{display:none}
+:is(.barra,.menu) :focus-visible{outline-offset:-6px}
+
+/* ---------- menu ---------- */
+.menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:var(--tinta);color:var(--palha);overflow-y:auto}
+.menu[open]{animation:sobe .28s var(--curva)} @keyframes sobe{from{transform:translateY(100%)}} .menu::backdrop{background:none}
+.menu ul{padding:28px var(--m) calc(var(--pe) + 24px)}
+.menu li a{display:flex;align-items:center;min-height:44px}
+.menu .voz{font-size:min(calc(var(--t)*.86),12.4svh);line-height:.98}
+.menu .menor{margin-top:20px;font-weight:600}
+.menu .menor+.menor{margin-top:0}
+.fechar{position:fixed;inset:auto 0 0;height:var(--pe);padding:0 var(--m) env(safe-area-inset-bottom,0px);background:var(--palha);color:var(--tinta);display:flex;align-items:center;justify-content:flex-end;font-weight:600;width:100%}
+
+/* ---------- tela larga ---------- */
+@media (min-aspect-ratio:1/1){
+  :root{--m:clamp(28px,3.4vw,64px);--barra:72px;--t:min(10.6vw,18svh);--p6:96px;--p5:54px}
+  .filme{--bal:138px}
+  .topo{padding-top:24px} .topo img{width:96px} .topo span{display:none} .topo b{grid-row:1/3;align-self:center}
+  .filme{--vao:16px;--ca:calc((100cqh - 2*24px - var(--vao))/2);--tw:min(41cqw,calc(var(--ca)*1.95 + 2*var(--vao)))} .time{left:auto;right:var(--m);bottom:24px;margin:0}
+  .detalhe{bottom:auto;top:50%;margin-top:-.86em;font-size:min(calc((100cqw - 2*var(--m) - var(--tw) - 40px)/var(--lt)),36cqh)}
+  .nomes{justify-content:flex-start;gap:40px;padding-top:14px}
+  .pessoa .voz{bottom:auto;top:52%;margin-top:-.42em}
+  .pessoa .voz{font-size:min(calc(58cqw/var(--l)),86cqh)}
+  .pessoa img{left:70%;height:calc(92cqh*var(--e)/var(--r));bottom:calc(92cqh*var(--e)/var(--r)*(var(--r) - 1))}
+  .rolo{bottom:0;right:calc(var(--m) + var(--tw) + 28px);--lh:20cqh;font-size:min(calc((100cqw - 2*var(--m) - var(--tw) - 28px - 24px)/var(--l,5.8)),calc(var(--lh)*.94))} .faixa{right:0;--k:26px}
+  .painel{flex-direction:row} .painel .identidade{padding:0 0 0 var(--m);margin:0 auto 0 0;align-self:center;font-size:min(calc(var(--bal)*.8),calc((100vw - var(--m) - var(--lc,700px))/3.9));transform:translateY(.05em)}
+  .painel .cels{border-top:0} .painel .cel{--pc:40px;padding:12px clamp(20px,2.2vw,40px);border-left:2px solid var(--palha)} .cel span{display:block;margin-top:6px} .painel .cel:last-child{padding-right:var(--m)}
+  .valores{gap:72px;padding:0 0 0 var(--m);align-content:center} .dupla{--pd:96px} .dupla .valor{line-height:.8} .no-barbeiro .cels,.no-corte .cels{margin-left:auto}
+  .precos{padding-block:120px 140px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+  .precos h2{grid-column:1/5;position:sticky;top:64px;align-self:start} .trio{grid-column:5/-1;margin-top:0} .trio .valor{font-size:clamp(96px,9vw,170px)} .trio tbody th{padding-top:28px} .trio td{padding-bottom:26px} .grupos{grid-column:5/-1;grid-template-columns:5fr 3fr;gap:24px}
+  .clube{padding:96px 46vw 150px var(--m)} .clube h2{font-size:var(--t)}
+  .poste{display:block;width:22vw;right:12vw} .deitado{display:none}
+  .planos{margin-top:56px}
+  .so-largo{display:inline} .chegada h2{top:48px}
+  .chegada{--ch:min(84svh,50vw)} .camera{left:auto;right:0}
+  .palavras{bottom:calc(var(--pe) + var(--sobra) + 84px);font-size:min(17vw,25svh)}
+  .dentro .cels{margin-inline:0} .dentro .cel:first-child{padding-left:0}
+  .dentro{background:none;margin-top:-58svh;padding:0 var(--m) calc(var(--pe) + 84px)} .dentro::before{content:"";position:absolute;z-index:-1;inset:58svh 0 0;background:var(--tinta)} .dentro>div{width:44vw;margin-left:auto}
+  .barra .agendar{flex:0 0 26vw;font-size:40px} .barra .abre{display:none}
+  .barra nav{display:flex;flex:1;gap:clamp(20px,2.6vw,44px);border-left:2px solid;font-weight:600} .barra nav a{min-width:44px;min-height:44px;display:flex;align-items:center}
+  .barra nav span{margin-left:auto}
+}
+@media (min-aspect-ratio:1/1) and (max-height:560px){:root{--barra:56px;--p6:54px;--p3:23px;--t:min(10.6vw,15svh)}.filme{--bal:88px}.barra .agendar{font-size:26px}.topo{padding-top:12px}.topo img{width:64px}.dupla{--pd:54px}.filme{--lc:590px}.painel .cel{--pc:28px}.cel span{margin-top:2px}.chegada h2{top:24px}.nomes{padding-top:0}.pessoa .voz{top:60%;font-size:min(calc(50cqw/var(--l)),64cqh)}.palco{min-height:300px}.valores dt{margin-top:4px}}
+@media (min-width:700px) and (max-aspect-ratio:1/1){:root{--m:36px;--barra:80px;--p1:20px;--p2:30px;--p3:40px;--p4:54px;--p5:72px;--p6:112px}.filme{--bal:calc(var(--t) + 92px);--tt:80px}.topo img{width:104px}.cel{--pc:44px;min-height:80px}.dupla{--pd:96px}.barra .agendar{font-size:48px}.trio td{padding-bottom:28px}}
+@media (min-width:1600px) and (min-aspect-ratio:1/1){:root{--p1:20px;--p2:26px;--p3:36px;--p4:48px;--p6:112px;--barra:80px}.filme{--bal:164px}.painel .cel{--pc:48px}.dupla{--pd:112px}}
+@media (max-width:359px){.filme{--bal:152px}.cel{--pc:22px}.cel+.cel{padding-inline:12px}.dupla{--pd:44px}.valores{--p6:60px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="pular tinta" href="#barbeiros">Pular para os barbeiros</a>
+
+<main>
+<section class="filme" id="inicio" aria-label="Barbeiros e cortes">
+  <div class="palco" id="palco" data-ato="capa" data-campo="tinta">
+    <div class="parede" id="parede">
+      <svg class="quadra" id="quadra" aria-hidden="true"></svg>
+      <header class="topo na-capa"><img src="imagens/marca-tinta.webp" width="189" height="71" alt=""><b>Barbearia Ottoni</b><span data-estado></span></header>
+      <div class="nomes no-barbeiro" id="nomes"></div>
+      <h1><span class="oculto">Estilo não é detalhe. É identidade.</span><span class="voz detalhe" id="detalhe" aria-hidden="true">Estilo não<br>é detalhe.</span></h1>
+      <div class="time" id="time" role="group" aria-label="Barbeiros"></div>
+      <div id="pessoas" aria-hidden="true"></div>
+      <div class="rolo" id="rolo"><i class="faixa" id="faixa"></i><div class="lista" id="lista" role="group" aria-label="Cortes"></div></div><p class="oculto" id="corte-nome" aria-live="polite"></p>
+    </div>
+    <div class="balcao tinta">
+      <div class="painel na-capa"><p class="voz identidade" aria-hidden="true">É identidade.</p><div class="cels"><a class="cel" data-link="whatsapp"><b>WhatsApp</b><span>31 99654-2089</span></a><a class="cel" data-link="instagram"><b>Instagram</b><span>@barbeariaottoni</span></a><a class="cel" data-link="rota"><b>Como chegar</b><span>Thales Chagas, 472</span></a></div></div>
+      <div class="painel no-barbeiro"><dl class="valores" id="valores"></dl><div class="cels"><a class="cel ouro" href="#cortes" id="escolher"><b>Escolher o corte</b><span id="escolher-com"></span></a></div></div>
+      <div class="painel no-corte"><dl class="valores dupla"><div><dt id="preco-nome"></dt><dd class="valor" id="preco"></dd></div><div><dt id="quem-nome"></dt><dd class="valor" id="quem" aria-live="polite"></dd></div></dl><div class="cels"><a class="cel ouro" id="pedir" target="_blank" rel="noopener"><b>Pedir no WhatsApp</b><span id="pedir-o"></span></a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="precos" id="precos" data-campo="palha">
+  <h2>Preços</h2>
+  <table class="trio" id="trio"></table>
+  <div class="grupos" id="grupos"></div>
+</section>
+
+<div class="deitado" aria-hidden="true"><svg id="deitado"></svg></div>
+<section class="clube tinta" id="clube" data-campo="tinta">
+  <h2>Um valor por mês.</h2>
+  <p>É o Clube Ottoni: você assina e não paga a cada visita. Com a equipe, vale todos os dias ou só de segunda a quarta. O valor e as regras, a recepção passa no WhatsApp.</p>
+  <ul class="planos" id="lista-planos"></ul>
+  <div class="poste" aria-hidden="true"><svg id="poste"></svg></div>
+</section>
+
+<section class="chegada" id="casa" aria-labelledby="t-casa">
+  <div class="palco">
+    <i class="solo" data-campo="palha"></i><i class="solo piso" data-campo="tinta"></i>
+    <h2 id="t-casa"><span class="oculto">Onde fica: Av. </span>Thales<br>Chagas, <br class="so-largo">472</h2>
+    <div class="camera" id="camera"><img src="imagens/casa.webp" width="1412" height="970" alt="Fachada da Ottoni: totem e letreiro pretos, porta de vidro e poste de barbeiro" loading="lazy"><div class="porta" id="porta"></div></div>
+    <p class="voz palavras" id="palavras"><span>Barba,</span><span>cabelo</span><span>&amp; bigode.</span></p>
+  </div>
+</section>
+<section class="dentro tinta" data-campo="tinta" aria-label="Endereço e horário">
+  <div>
+    <p class="onde">Av. Thales Chagas, 472, Názia, Vespasiano, Minas Gerais</p>
+    <dl class="semana" id="semana"></dl>
+    <p class="aviso" id="aviso" hidden></p>
+    <div class="cels"><a class="cel" data-link="whatsapp"><b>WhatsApp</b></a><a class="cel" data-link="instagram"><b>Instagram</b></a><a class="cel" data-link="rota"><b>Como chegar</b></a></div>
+    <p class="nota">Nota 5,0 na BestBarbers, onde você agenda. Foto da fachada: página da Ottoni na BestBarbers.</p>
+  </div>
+</section>
+</main>
+
+<div class="barra" id="barra">
+  <a class="agendar" data-link="agendar">Agendar horário</a>
+  <nav aria-label="Seções"><a href="#barbeiros">Barbeiros</a><a href="#cortes">Cortes</a><a href="#precos">Preços</a><a href="#clube">Clube</a><a href="#casa">Onde fica</a><span data-estado></span></nav>
+  <button class="abre" id="abre" aria-haspopup="dialog">Menu</button>
+</div>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+  <ul>
+    <li><a class="voz" href="#barbeiros">Barbeiros</a></li><li><a class="voz" href="#cortes">Cortes</a></li><li><a class="voz" href="#precos">Preços</a></li><li><a class="voz" href="#clube">Clube</a></li><li><a class="voz" href="#casa">Onde fica</a></li>
+    <li class="menor"><a data-link="whatsapp">WhatsApp</a></li><li class="menor"><a data-link="instagram">Instagram</a></li>
+  </ul>
+  <button class="fechar" id="fechar">Fechar</button>
+</dialog>
+
+<script>
+{
+  // ====== DADOS: troque aqui ======
+  const WHATS = "5531996542089";
+  const LINKS = {
+    agendar: "https://agendamentos.bestbarbers.app/barbershop/ottoni",
+    whatsapp: "https://wa.me/" + WHATS,
+    instagram: "https://www.instagram.com/barbeariaottoni/",
+    rota: "https://www.google.com/maps/dir/?api=1&destination=Av.+Thales+Chagas,+472,+Vespasiano+-+MG,+33200-000"
+  };
+  // horário por dia da semana (0 = domingo), como na página de agendamento
+  const HORARIO = [null, ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["08:00","17:00"]];
+  // dias em que a casa fecha fora do normal, no formato "2027-02-09"
+  const FOLGAS = [];
+  // feriados nacionais em que a casa ABRE. Fora desta lista, no feriado a página pede para confirmar o horário
+  const FERIADOS_ABERTOS = [];
+
+  // preços de corte, barba e barboterapia, nesta ordem
+  const FAIXAS = [["Equipe", [50, 45, 55]], ["Kevim", [60, 55, 65]], ["Igor", [80, 70, 80]]];
+  // c e t = centro e tamanho da cabeça na foto (carta); e = escala da foto, r = altura em que os braços terminam, l = largura do nome na letra do título
+  const BARBEIROS = [
+    { id:"igor", nome:"Igor", faixa:2, e:1, r:.701, c:0.58, t:1.02, l:1.16 },
+    { id:"kevim", nome:"Kevim", faixa:1, e:1, r:.724, c:0.507, t:1, l:1.84 },
+    { id:"luiz", nome:"Luiz", faixa:0, e:.94, r:.75, c:0.502, t:0.94, l:1.19 },
+    { id:"italo", nome:"Italo", faixa:0, e:1, r:.752, c:0.583, t:0.97, l:1.35 },
+    { id:"anderson", nome:"Anderson", faixa:0, e:.98, r:.876, c:0.497, t:0.95, l:2.82 }
+  ];
+  const SERVICOS = [
+    ["Cabelo", [["Pezinho",15],["Escova",15],["Hidratação",30],["Relaxamento",40],["Pintura",40],["Luzes",90],["Selagem",100],["Platinado",200]]],
+    ["Rosto", [["Sobrancelha",25],["Limpeza de pele",50],["Depilação do nariz",25],["Depilação da orelha",25]]]
+  ];
+  const PLANOS = [["Corte"], ["Corte e barba"], ["Barba"], ["Com o Igor","Corte, corte e barba ou quinzenal. Vagas limitadas"]];
+  // nome do corte e o que se paga: 0 = corte e 1 = barba do barbeiro escolhido; ou o serviço da lista acima; sem nada = confirmar no WhatsApp
+  const CORTES = [["Degradê",0],["Topete",0],["Social com risca",0],["Cacheado",0],["Raspado",0],["Barba desenhada",1],["Moicano",0],["Platinado","Platinado"],["Nevou"]];
+  // =================================
+
+  const $ = id => document.getElementById(id), todos = (s, d = document) => [...d.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const zap = msg => LINKS.whatsapp + "?text=" + encodeURIComponent(msg);
+  const reais = n => `<span class="valor"><small>R$</small>${n}</span>`;
+  const calmo = matchMedia("(prefers-reduced-motion:reduce)");
+  const suave = () => calmo.matches ? "instant" : "smooth";
+  const entre = (a, b, v) => Math.min(b, Math.max(a, v));
+  todos("[data-link]").forEach(a => { a.href = LINKS[a.dataset.link]; a.target = "_blank"; a.rel = "noopener"; });
+
+  // ---------- horário, sempre no fuso da barbearia ----------
+  const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+  const min = t => { const [a, b] = t.split(":"); return a * 60 + +b; };
+  const hora = t => { const [a, b] = t.split(":"); return +a + "h" + (b === "00" ? "" : b); };
+  const faixa = x => x ? hora(x[0]) + " às " + hora(x[1]) : "Fechado";
+  const iso = d => d.toISOString().slice(0, 10);
+  const pascoa = a => { const c = a % 19, s = a / 100 | 0, r = a % 100, h = (19 * c + s - (s / 4 | 0) - ((s - ((s + 8) / 25 | 0) + 1) / 3 | 0) + 15) % 30, l = (32 + 2 * (s % 4) + 2 * (r / 4 | 0) - h - r % 4) % 7, m = (c + 11 * h + 22 * l) / 451 | 0, k = h + l - 7 * m + 114; return new Date(Date.UTC(a, (k / 31 | 0) - 1, k % 31 + 1)); };
+  const feriado = d => { const dia = iso(d), sexta = pascoa(d.getUTCFullYear()); sexta.setUTCDate(sexta.getUTCDate() - 2);
+    return !FERIADOS_ABERTOS.includes(dia) && (["01-01","04-21","05-01","09-07","10-12","11-02","11-15","11-20","12-25"].includes(dia.slice(5)) || dia === iso(sexta)); };
+  const relogio = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone:"America/Sao_Paulo", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hourCycle:"h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const somar = n => new Date(Date.UTC(+p.year, p.month - 1, +p.day + n)), hoje = somar(0), ds = hoje.getUTCDay(), m = p.hour * 60 + +p.minute;
+    const folga = FOLGAS.includes(iso(hoje)), h = folga ? null : HORARIO[ds], talvez = h && feriado(hoje), aberto = h && !talvez && m >= min(h[0]) && m < min(h[1]);
+    let txt = "Fechado agora";
+    if (talvez) txt = "Feriado, confirme o horário";
+    else if (aberto) txt = "Aberto até " + hora(h[1]);
+    else for (let i = 0; i < 15; i++) { const d = somar(i), f = HORARIO[d.getUTCDay()];
+      if (!f || FOLGAS.includes(iso(d)) || feriado(d) || (i === 0 && m >= min(f[0]))) continue;
+      txt = "Abre " + (i === 0 ? "hoje" : i === 1 ? "amanhã" : i < 7 ? DIAS[d.getUTCDay()] : "dia " + d.getUTCDate()) + " às " + hora(f[0]); break; }
+    todos("[data-estado]").forEach(e => e.textContent = txt);
+    const linhas = [["Segunda a sexta", 1, ds >= 1 && ds <= 5], ["Sábado", 6, ds === 6], ["Domingo", 0, ds === 0]];
+    $("semana").innerHTML = linhas.map(([n, d, eh]) => `<div${eh ? ' class="hoje"' : ""}><dt>${eh ? DIAS[ds] : n}</dt><dd>${eh && folga ? "Fechado" : faixa(HORARIO[d])}</dd></div>`).join("");
+    $("aviso").hidden = !talvez; $("aviso").textContent = "Hoje é feriado. Confirme o horário no WhatsApp.";
+  };
+  relogio(); setInterval(relogio, 30000);
+
+  // ---------- listas ----------
+  const NOMES = ["Corte", "Barba", "Barboterapia"], N = BARBEIROS.length;
+  $("nomes").innerHTML = BARBEIROS.map((b, i) => `<button data-vai="${i}">${b.nome}</button>`).join("");
+  $("pessoas").innerHTML = BARBEIROS.map(b => `<div class="camada pessoa" style="--l:${b.l};--e:${b.e};--r:${b.r};visibility:hidden"><p class="voz">${b.nome}</p><div class="corpo"><img src="imagens/${b.id}.webp" alt="" decoding="async"></div></div>`).join("");
+  $("valores").innerHTML = NOMES.map(n => `<div><dt>${n}</dt><dd>${reais('<span class="n"></span>')}</dd></div>`).join("");
+  $("trio").innerHTML = `<caption class="oculto">Corte, barba e barboterapia, por barbeiro</caption><thead><tr>${FAIXAS.map((f, i) => `<th scope="col">${BARBEIROS.filter(b => b.faixa === i).map(b => b.nome).join(", ").replace(/, (\w+)$/, " e\u00a0$1")}</th>`).join("")}</tr></thead>
+    ${NOMES.map((n, k) => `<tbody><tr><th colspan="3" scope="rowgroup">${n}</th></tr><tr class="fim">${FAIXAS.map(f => `<td>${reais(f[1][k])}</td>`).join("")}</tr></tbody>`).join("")}`;
+  $("grupos").innerHTML = SERVICOS.map(([g, it]) => `<div><h3>${g}</h3><ul>${it.map(s => `<li><span>${s[0]}</span><b><small>R$</small>${s[1]}</b></li>`).join("")}</ul></div>`).join("");
+  $("lista-planos").innerHTML = PLANOS.map(([n, t]) => `<li><a href="${esc(zap("Oi! Quero saber do plano " + n + " da Ottoni."))}" target="_blank" rel="noopener"><b>${n}</b><em>Perguntar</em>${t ? `<span>${t}</span>` : ""}</a></li>`).join("");
+  const copia = i => `<button data-corte="${i}" tabindex="-1" aria-hidden="true">${CORTES[i][0]}</button>`, FORA = 2, NC = CORTES.length;
+  $("lista").innerHTML = copia(NC - 2) + copia(NC - 1) + CORTES.map(([n], i) => `<button data-corte="${i}">${n}</button>`).join("") + copia(0) + copia(1);
+  const listra = [...Array(9)].map((_, k) => `M0 ${k * 40 - 20}l100 -100v20l-100 100z`).join("");
+  $("time").innerHTML = BARBEIROS.map((b, i) => `<button class="carta" data-vai="${i}" aria-label="${b.nome}" style="--i:${i};--c:${b.c};--e:${b.t}"><span><i class="verso"><svg viewBox="0 0 100 160" preserveAspectRatio="xMidYMid slice"><path d="${listra}" fill="#0E1418"/></svg></i><i class="frente"><img src="imagens/${b.id}.webp" alt="" fetchpriority="high"><b>${b.nome}</b></i></span></button>`).join("");
+  $("time").lastElementChild.addEventListener("animationend", () => $("time").classList.add("pronto"), { once: true });
+  // ---------- roteiro do filme, em telas de rolagem ----------
+  const INI = 1, PASSO = .56, FIM_B = INI + (N - 1) * PASSO + .34, CAB = FIM_B + .5, TROCA = .3, FIM = CAB + CORTES.length * TROCA;
+  const filme = $("inicio"), palco = $("palco");
+  filme.style.height = `calc(100svh*${FIM.toFixed(3)} + 100lvh)`;
+  const falado = b => `<h3>${b.nome}</h3><p>${NOMES.map((n, k) => n + " " + FAIXAS[b.faixa][1][k] + " reais").join(", ")}.</p>`;
+  const marcos = [["barbeiros", INI + .04, "<h2>Barbeiros</h2>"], ...BARBEIROS.map((b, i) => [b.id, INI + i * PASSO + .04, falado(b)]), ["cortes", CAB + .02, `<h2>Cortes</h2><p>${CORTES.map(c => c[0]).join(", ")}.</p>`]];
+  filme.insertAdjacentHTML("afterbegin", marcos.map(([id, em, t]) => `<div class="marco" id="${id}" style="top:calc(100svh*${em.toFixed(3)})"><div class="oculto">${t}</div></div>`).join(""));
+
+  // ---------- cortes: a faixa de ouro diz o corte, a carta de ouro diz quem corta, o balcão diz o preço ----------
+  const botoes = todos("button:not([aria-hidden])", $("lista")), fino = matchMedia("(hover:hover) and (pointer:fine)").matches; let ato = "", corte = -1, escolhido = -1; const cartas = todos(".carta");
+  const largura = n => { const c = document.createElement("canvas").getContext("2d"); c.font = "800 100px Titulo"; return c.measureText(n).width / 100 - .02 * n.length + .03; };
+  const pedido = () => { const [nome, paga] = CORTES[corte], b = BARBEIROS[escolhido], com = b ? " com o " + b.nome : "";
+    const tab = typeof paga === "number" ? (b ? [FAIXAS[b.faixa][1][paga]] : FAIXAS.map(f => f[1][paga])) : paga ? SERVICOS.flatMap(s => s[1]).filter(s => s[0] === paga).map(s => s[1]) : [], de = Math.min(...tab), ate = Math.max(...tab);
+    $("preco").innerHTML = tab.length ? `<small>R$</small>${de}` + (ate > de ? `<i>a</i>${ate}` : "") : "Consulte"; $("preco-nome").textContent = typeof paga === "number" ? NOMES[paga] : tab.length ? nome : "o preço";
+    $("quem").textContent = b ? b.nome : "Escolha"; $("quem-nome").textContent = b ? "Barbeiro" : "o barbeiro"; $("pedir-o").textContent = nome + com;
+    $("pedir").href = zap("Oi! Quero agendar" + com + ". O corte é: " + nome + "."); };
+  const escolher = i => { escolhido = i; $("time").classList.toggle("escolhido", i >= 0 && ato === "corte"); cartas.forEach((c, k) => ato === "corte" ? c.setAttribute("aria-pressed", k === i) : c.removeAttribute("aria-pressed")); $("time").setAttribute("aria-label", ato === "corte" ? "Escolha o barbeiro" : "Barbeiros"); pedido(); };
+  const mostrarCorte = i => { if (i === corte) return; corte = i; $("corte-nome").textContent = CORTES[i][0]; botoes.forEach((b, k) => b.setAttribute("aria-current", k === i)); pedido(); };
+  mostrarCorte(0);
+
+  // ---------- a câmera. A pessoa controla a rolagem; a página responde, só com transform ----------
+  const seg = (a, b, v) => entre(0, 1, (v - a) / (b - a)), macio = k => k * k * (3 - 2 * k), corre = (a, b, v) => { const k = seg(a, b, v); return calmo.matches ? +(k > .5) : macio(k); };
+  const pessoas = todos(".pessoa").map(p => ({ p, voz: p.querySelector(".voz"), corpo: p.querySelector(".corpo") })), numeros = todos(".n"), abas = todos("button", $("nomes"));
+  const T = (e, x, y, s) => e.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)` + (s === undefined ? "" : ` scale(${s.toFixed(4)})`);
+  let giro = 0, k0 = 0, W = 1, A = 1, H = 1, topoCasa = 0, topoClube = 0, cam = {}, vis = 0, arr = 0, solto = true, px = 0, pxAlvo = 0, atual = -1, fimCasa = false;
+  const qual = s => entre(0, N - 1, Math.floor((s - INI) / PASSO + .5));
+  const desenhar = () => { const s = vis / H, L = largo();
+    if (s < FIM + 1.2) {
+      const novo = s < .5 ? "capa" : s < FIM_B + .2 ? "barbeiro" : "corte"; if (novo !== ato) { palco.dataset.ato = ato = novo; escolher(escolhido); }
+      // capa: a frase afunda, as cartas descem uma depois da outra e a câmera vai do meio da quadra ao gol
+      const k1 = corre(.08, .44, s), volta = s > FIM_B; $("detalhe").style.visibility = k1 === 1 ? "hidden" : ""; if (k1 < 1) T($("detalhe"), px * 8, k1 * A * (L ? .8 : 1));
+      const some = s > .58 && s < FIM_B + .1; $("time").style.visibility = some ? "hidden" : ""; if (!some) cartas.forEach((c, i) => T(c, px * -6, (volta ? 1 - corre(FIM_B + .1 + i * .035, FIM_B + .36 + i * .035, s) : corre((i + 3) % 5 * .04, .3 + (i + 3) % 5 * .04, s)) * A * 1.05));
+      // barbeiros: passam por trás do balcão; o nome corre mais que o corpo
+      const x = entre(-.25, N - .75, pos + arr), sobe = 1 - corre(.08, .62, s), sobeN = 1 - corre(.34, .84, s), sai = corre(FIM_B, FIM_B + .28, s);
+      pessoas.forEach((o, i) => { const d = i - x, ve = Math.abs(d) < 1.04 && s > .08 && sai < 1; o.p.style.visibility = ve ? "visible" : "hidden"; if (!ve) return; if (!i) o.voz.style.visibility = sobeN === 1 ? "hidden" : "";
+        T(o.corpo, d * W * (L ? 1 : 1.12) + px * -9, (i ? 0 : sobe) * A + sai * A); T(o.voz, d * W * 1.3 + px * 12, (i ? 0 : sobeN) * A + sai * A * 1.2); });
+      const meio = 1 - corre(.08, .8, s), xq = x * W * (L ? 1 : 1.12) + cam.meio * meio, fim = corre(FIM_B, CAB, s); T($("quadra"), -(xq + (cam.meio - xq) * fim), 0);
+      const i = solto ? qual(s) : entre(0, N - 1, Math.round(x));
+      if (i !== atual) { const troca = atual >= 0 && !calmo.matches; atual = i; numeros.forEach((n, k) => { const v = "" + FAIXAS[BARBEIROS[i].faixa][1][k]; if (n.textContent === v) return; n.textContent = v; if (troca) n.animate([{ transform: "translateY(38%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: k * 40, easing: "cubic-bezier(.2,0,0,1)", fill: "backwards" }); });
+        abas.forEach((e, k) => e.setAttribute("aria-current", k === i)); $("escolher-com").textContent = "Com o " + BARBEIROS[i].nome; }
+      // cortes: a faixa entra pela esquerda, os nomes sobem de trás do balcão e as cartas voltam para o meio da quadra
+      const k6 = corre(FIM_B + .1, CAB - .04, s); $("rolo").style.visibility = k6 ? "" : "hidden";
+      if (k6) { mostrarCorte(entre(0, NC - 1, Math.floor((s - CAB) / TROCA))); T($("faixa"), (k6 - 1) * W, 0); T($("lista"), 0, (1 - corre(FIM_B + .16, CAB, s)) * A - (roda + FORA + .5) * cam.linha); }
+    }
+    if (giro && vis > topoClube - 1.4 * H && vis < topoClube) T($("deitado"), -k0 - (calmo.matches ? 0 : (vis - topoClube + 2 * H) * .4 % giro), 0);
+    if (vis > topoClube - 1.2 * H && vis < topoCasa) T($("poste"), 0, calmo.matches ? 0 : (vis - topoClube) * .5 % cam.listra);
+    // chegada: do totem até a porta, e para dentro
+    const q = (vis - topoCasa) / H; if (q > -1.1) { if (q > 1.9 && fimCasa) return; fimCasa = q > 1.9; const lado = corre(-.55, .3, q), k = corre(L ? .08 : .26, 1.18, q), e = Math.pow(cam.S, k), foco = 1 - Math.pow(1 - k, 3);
+      const X = cam.x + (L ? 0 : -cam.pan * lado) + px * -6 * (1 - k), dx = X + cam.dx, dy = cam.y + cam.dy, cx = dx + (W / 2 - dx) * foco, cy = dy + (H / 2 - dy) * foco;
+      T($("camera"), cx - cam.dx * e - cam.x, cy - cam.dy * e - cam.y, e); $("porta").style.opacity = seg(.3, .56, k); $("porta").style.transform = `scale(${(1 + 1.6 * seg(.5, 1, k)).toFixed(3)})`; const h = $("t-casa"), kk = corre(.2, .62, q); T(h, 0, kk * H * .5); h.style.visibility = kk === 1 ? "hidden" : "";
+      palavras.forEach((p, i) => { const v = corre(.8 + i * .09, .98 + i * .09, q); p.style.visibility = v ? "visible" : "hidden"; p.style.opacity = v; T(p, 0, (1 - v) * H * .06); }); } };
+  const palavras = todos("span", $("palavras")), largo = () => innerWidth >= innerHeight;
+
+  // quadra de futsal em escala de cartaz: cinco barbeiros, cinco lugares, uma câmera que vai de gol a gol
+  const riscar = () => { const L = largo(), passoW = W * (L ? 1 : 1.12), cx = W * (L ? .7 : .5), q = $("quadra"), g = Math.max(4, A * .009), m = $("detalhe").offsetLeft * .45, x0 = m, x1 = passoW * (N - 1) + W - m, xm = cx + passoW * ((N - 1) / 2), y0 = -A * .06, y1 = A * 1.3, ym = A * .56, r = A * .40, d = A * .62, gol = A * .17;
+    const area = (x, s) => `M${x} ${ym - gol - d}A${d} ${d} 0 0 ${s > 0 ? 1 : 0} ${x + s * d} ${ym - gol}V${ym + gol}A${d} ${d} 0 0 ${s > 0 ? 1 : 0} ${x} ${ym + gol + d}`;
+    q.style.width = x1 + W + "px"; q.innerHTML = `<g stroke-width="${g}"><path d="M${x0} ${y0}H${x1}V${y1}H${x0}Z M${xm} ${y0}V${y1}"/><circle cx="${xm}" cy="${ym}" r="${r}"/><path d="${area(x0, 1)}${area(x1, -1)}"/></g><g fill="var(--linha)" stroke="none"><circle cx="${xm}" cy="${ym}" r="${g * 1.8}"/><circle cx="${x0 + d * 1.55}" cy="${ym}" r="${g * 1.8}"/><circle cx="${x1 - d * 1.55}" cy="${ym}" r="${g * 1.8}"/></g>`; };
+
+  // inércia curta: a imagem persegue a rolagem e para. Em repouso nada roda
+  let antes = 0, rodando = false, roda = 0, pos = 0, vel = 0;
+  const quadro = t => { const dt = Math.min(50, t - antes || 16); antes = t; const alvo = scrollY, g = 1 - Math.exp(-dt / 85);
+    vis = calmo.matches || Math.abs(alvo - vis) > H * 2.4 ? alvo : vis + (alvo - vis) * g; if (solto) arr += -arr * g; px += (pxAlvo - px) * (1 - Math.exp(-dt / 160));
+    roda = calmo.matches || Math.abs(corte - roda) < .002 ? corte : roda + (corte - roda) * (1 - Math.exp(-dt / 70));
+    // mola crítica, em passos curtos: sai macia, chega e para
+    const meta = qual(vis / H); if (calmo.matches) { pos = meta; vel = 0; } else { for (let r = dt / 1000; r > 0; r -= .008) { const h = Math.min(r, .008); vel += ((meta - pos) * 190 - vel * 27.6) * h; pos += vel * h; } if (Math.abs(meta - pos) < .0006 && Math.abs(vel) < .01) { pos = meta; vel = 0; } }
+    const quieto = pos === meta && roda === corte && Math.abs(alvo - vis) < .3 && Math.abs(pxAlvo - px) < .002 && (!solto || Math.abs(arr) < .0005); if (quieto) { vis = alvo; if (solto) arr = 0; }
+    desenhar(); rodando = !quieto || roda !== corte; if (rodando) requestAnimationFrame(quadro); };
+  const acorda = () => { if (!rodando) { rodando = true; antes = performance.now(); requestAnimationFrame(quadro); } };
+  addEventListener("scroll", acorda, { passive: true });
+  if (fino && !calmo.matches) addEventListener("pointermove", e => { pxAlvo = e.clientX / innerWidth * 2 - 1; acorda(); }, { passive: true });
+
+  // ---------- ir a um barbeiro ou corte: tocar no nome, arrastar de lado ou usar as setas ----------
+  const irA = (s, b = suave()) => scrollTo({ top: filme.offsetTop + s * H, behavior: b });
+  const barbeiro = i => irA(INI + entre(0, N - 1, i) * PASSO + .04), aoCorte = i => irA(CAB + (entre(0, CORTES.length - 1, i) + .2) * TROCA);
+  const passo = d => ato === "barbeiro" ? (atual + d >= N ? aoCorte(0) : barbeiro(atual + d)) : ato === "corte" ? (corte + d < 0 ? barbeiro(N - 1) : aoCorte(corte + d)) : barbeiro(0);
+  $("nomes").addEventListener("click", e => { const b = e.target.closest("[data-vai]"); if (b) barbeiro(+b.dataset.vai); });
+  $("time").addEventListener("click", e => { const b = e.target.closest("[data-vai]"); if (!b) return; const i = +b.dataset.vai; if (ato === "corte") escolher(i === escolhido ? -1 : i); else barbeiro(i); });
+  $("lista").addEventListener("click", e => { const b = e.target.closest("[data-corte]"); if (b) aoCorte(+b.dataset.corte); });
+  $("lista").addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) aoCorte(+e.target.dataset.corte); });
+  $("escolher").addEventListener("click", e => { e.preventDefault(); escolhido = atual; aoCorte(0); });
+  addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d || e.target.closest("dialog") || scrollY > filme.offsetTop + FIM * H) return; e.preventDefault(); passo(d); });
+  let toque = null; const parede = $("parede");
+  parede.addEventListener("pointerdown", e => { if (e.target.closest("button,a")) return; toque = { x: e.clientX, d: 0 }; });
+  addEventListener("pointermove", e => { if (!toque) return; toque.d = e.clientX - toque.x; if (Math.abs(toque.d) > 8 && ato === "barbeiro") { solto = false; arr = -toque.d / W; acorda(); } });
+  const largar = e => { if (!toque) return; const d = toque.d, t = toque; toque = null; solto = true; acorda(); if (e.type === "pointerup" && Math.abs(d) > 40 && ato === "barbeiro") passo(d < 0 ? 1 : -1); };
+  addEventListener("pointerup", largar); addEventListener("pointercancel", largar);
+
+  const medir = () => { k0 = $("deitado").parentElement.offsetHeight; W = palco.offsetWidth; H = (filme.offsetHeight - palco.offsetHeight) / FIM; A = parede.offsetHeight; topoCasa = $("casa").offsetTop; topoClube = $("clube").offsetTop;
+    const c = $("camera"), w = c.offsetWidth, h = c.offsetHeight, x = c.offsetLeft, y = c.offsetTop, dx = w * .3635, dy = h * .505;
+    cam = { x, y, dx, dy, pan: Math.max(0, x + dx - W * .5), S: Math.max(W * 1.35 / (w * .075), H * 1.35 / (h * .336)) / 2.4, meio: W * ((largo() ? 1 : 1.12) * (N - 1) / 2 + (largo() ? .7 : .5)) - $("time").offsetLeft - $("time").offsetWidth / 2, listra: Math.min(300, 2.4 * $("poste").parentElement.offsetWidth), linha: botoes[0].offsetHeight };
+    riscar(); acorda(); };
+
+  // fios dos preços: cada linha se desenha uma vez, quando chega
+  if (!calmo.matches) { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("espera"); o.unobserve(e.target); } }), { rootMargin: "0px 0px -14% 0px" }); todos(".fim,.grupos li").forEach(e => { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add("espera"); o.observe(e); } }); }
+
+  // listras: faixas chapadas, desenhadas uma vez por largura
+  const listrar = () => { const w = $("poste").parentElement.offsetWidth, P = Math.min(300, 2.4 * w); let d = ""; const a = $("poste").getBoundingClientRect().height;
+    for (let y = -P; y < a + w + P; y += P) d += `M0 ${y + P}V${y + P / 2}L${w} ${y + P / 2 - w}V${y + P - w}Z`; $("poste").innerHTML = `<path d="${d}" fill="#0E1418"/>`;
+    const g = $("deitado"), k = g.parentElement.offsetHeight, l = innerWidth; if (!k) return; const R = giro = k * 1.1; d = ""; g.setAttribute("width", l + k + 2 * R); for (let x = 0; x < l + k + 2 * R; x += R) d += `M${x + k} 0H${x + k + R / 2}L${x + R / 2} ${k}H${x}Z`; g.innerHTML = `<path d="${d}" fill="#0E1418"/>`; };
+
+  // a barra fica sempre no campo oposto ao que passa atrás dela
+  const campos = new Map(); let olho;
+  const olhar = () => { olho?.disconnect(); campos.clear(); const b = $("barra").offsetHeight; olho = new IntersectionObserver(es => { es.forEach(e => campos.set(e.target, e.isIntersecting)); let c = "palha"; campos.forEach((v, k) => { if (v) c = k.dataset.campo; }); $("barra").classList.toggle("na-palha", c === "palha"); }, { rootMargin: `-${Math.round(innerHeight - b / 2 - 1)}px 0px -${Math.round(b / 2)}px 0px` }); todos("[data-campo]").forEach(e => olho.observe(e)); };
+
+  // ---------- menu e endereços ----------
+  const menu = $("menu"); $("abre").addEventListener("click", () => { menu.showModal(); history.pushState({ menu: 1 }, ""); }); $("fechar").addEventListener("click", () => history.back());
+  menu.addEventListener("cancel", e => { e.preventDefault(); history.back(); }); addEventListener("popstate", () => menu.open && menu.close());
+  menu.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); menu.close(); history.replaceState(null, "", a.hash); $(a.hash.slice(1)).scrollIntoView({ behavior: "instant" }); });
+  const ANTIGOS = { servicos: "precos", planos: "clube" };
+  const rota = () => { const [a] = decodeURIComponent(location.hash.slice(1)).split("/"), e = $(ANTIGOS[a] || a); if (e && a !== "inicio") e.scrollIntoView({ behavior: "instant" }); };
+  addEventListener("hashchange", rota);
+
+  let antesL = 0; const arrumar = () => { if (innerWidth !== antesL) { antesL = innerWidth; listrar(); } medir(); olhar(); };
+  arrumar(); addEventListener("resize", arrumar); new ResizeObserver(medir).observe(document.querySelector("main"));
+  // as letras mudam a altura da página: só mede e só vai ao endereço do link depois das três carregadas
+  Promise.all(["800 1em Titulo", "400 1em Texto", "600 1em Texto"].map(l => document.fonts.load(l))).catch(() => {}).then(() => document.fonts.ready).then(() => { $("rolo").style.setProperty("--l", Math.max(...CORTES.map(c => largura(c[0]))).toFixed(3)); medir(); rota(); vis = scrollY; desenhar(); });
+}
+</script>
+</body>
+</html>
