@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbearia Ottoni, em Vespasiano</title>
+<meta name="description" content="Agende na Barbearia Ottoni, em Vespasiano, MG: por WhatsApp, site ou aplicativo.">
+<meta name="theme-color" content="#F5E6C1">
+<meta property="og:title" content="Barbearia Ottoni">
+<meta property="og:description" content="Agende seu horário.">
+<meta property="og:type" content="website">
+<!-- prévia do link no WhatsApp: o endereço tem de ser completo. Mudou de endereço, mude aqui -->
+<meta property="og:image" content="https://noisefold.github.io/barbearia-ottoni/versao-3/imagens/previa.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<style>
+@font-face{font-family:Titulo;src:url(fontes/sofia-sans-extra-condensed-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Texto;src:url(fontes/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Texto;src:url(fontes/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--palha:#F5E6C1;--tinta:#0E1418;--ouro:#DDB25A;--m:20px;--curva:cubic-bezier(.2,0,0,1);--padrao:.2s}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--palha);color:var(--tinta);font:400 17px/1.35 Texto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation} ul{list-style:none} img,svg{display:block}
+h1,h2,.nome{font:800 40px/.96 Titulo,Impact,sans-serif;letter-spacing:-.01em}
+h1,h2{font-size:54px}
+:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.seta{width:28px;height:24px;flex:none}
+
+.topo{display:flex;align-items:center;gap:12px;padding:12px var(--m);line-height:1.2} .topo svg{width:80px;height:28px;flex:none} .topo b{font-weight:600;display:block}
+
+/* uma linha = um toque. A linha inteira é o botão e troca de cor quando o dedo encosta */
+.linha{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:8px var(--m);transition:background-color var(--padrao) var(--curva),color var(--padrao) var(--curva)}
+.linha .nome,.linha div>span{display:block} .linha>div{min-width:0}
+a.linha:active,summary.linha:active{background:var(--ouro);color:var(--tinta)}
+@media (hover:hover){.agendar a.linha:hover .seta{color:inherit} a.linha:hover,summary.linha:hover{background:var(--ouro);color:var(--tinta)}}
+
+.agendar{background:var(--tinta);color:var(--palha);padding-top:20px}
+.agendar h1{padding:0 var(--m) 16px}
+.agendar li{border-top:1px solid rgb(245 230 193/.28)} .agendar .seta{color:var(--ouro)} .agendar a.linha:active .seta{color:inherit}
+.linha .lojas{display:flex;gap:24px} .lojas a{display:inline-flex;align-items:center;min-height:44px;margin:-8px 0;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+.casa li+li,.mais>*{border-top:1px solid}
+
+/* equipe: o campo de ouro é um só, com os cinco; ao lado, nome e preço */
+.equipe{padding-top:64px} .equipe h2,.equipe>p{padding:0 var(--m)} .equipe>p{margin:8px 0 24px}
+.equipe ul{border-top:4px solid} .equipe li+li .linha{border-top:1px solid}
+.equipe .linha{padding:0 var(--m) 0 0;min-height:128px;background:linear-gradient(90deg,var(--ouro) 128px,transparent 0)}
+.equipe .linha>div{flex:1;padding:12px 0}
+.rosto{align-self:stretch;width:128px;flex:none;overflow:hidden;position:relative} .rosto img{position:absolute;height:auto;width:calc(100%*var(--z));left:calc(50% - 100%*var(--z)*var(--c));top:var(--y)}
+.linha .preco{display:grid;grid-template-columns:auto 1fr;column-gap:8px;margin-top:4px;font-variant-numeric:tabular-nums} .preco b{font-weight:600}
+
+.mais{border-top:4px solid} .mais summary{list-style:none;cursor:pointer} .mais summary::-webkit-details-marker{display:none}
+.mais i{position:relative;width:20px;height:20px;flex:none;margin-right:4px} .mais i::before,.mais i::after{content:"";position:absolute;left:0;right:0;top:8px;height:4px;background:currentColor} .mais i::after{transform:rotate(90deg);transition:transform var(--padrao) var(--curva)} .mais [open] i::after{transform:none}
+.mais dl{padding:0 var(--m) 24px} .mais dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0} .mais dl div+div{border-top:1px solid rgb(14 20 24/.24)} .mais dd{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hoje{font-weight:600}
+
+.fim{background:var(--tinta);color:var(--palha);padding:40px var(--m) calc(32px + env(safe-area-inset-bottom,0px))} .fim p{font:800 54px/.94 Titulo,Impact,sans-serif;letter-spacing:-.01em} .fim svg{width:100%;height:auto;margin-top:40px}
+
+@media (max-width:359px){:root{--m:16px} h1,h2{font-size:46px} .linha .lojas{gap:16px}}
+
+/* computador: agendar fica parado à esquerda; a equipe e o resto correm à direita */
+@media (min-width:900px){
+  :root{--m:40px} body{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .capa{min-height:100vh;display:flex;flex-direction:column} .topo{padding-block:20px} .topo svg{width:120px;height:44px}
+  .agendar{flex:1;display:flex;flex-direction:column;padding-top:40px} .agendar h1{font-size:72px;padding-bottom:32px} .agendar ul{flex:1;display:grid;grid-auto-rows:1fr} .agendar .linha{height:100%} .agendar .nome{font-size:54px}
+  main{border-left:4px solid;min-height:100vh} .equipe{padding-top:40px} .equipe h2{font-size:72px} .fim p{font-size:72px}
+}
+@media (min-width:900px) and (min-height:660px){.capa{position:sticky;top:0}}
+</style>
+</head>
+<body>
+<svg class="oculto" aria-hidden="true"><symbol id="seta" viewBox="0 0 40 32"><path d="M3 16H37M25 4L37 16L25 28" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="marca" viewBox="-92.5 -33.7 185 67.4"><g fill="none" stroke="currentColor" stroke-width="8.05" stroke-linecap="round"><path id="meia" d="M-35.19 0C-35.19 18-45.65 29.64-61.81 29.64S-88.43 18-88.43 0S-77.97-29.64-61.81-29.64S-35.19-18-35.19 0ZM-61.81-29.64H8.44M-12.72-29.64L-30 27.14"/><use href="#meia" transform="rotate(180)"/></g></symbol></svg>
+
+<div class="capa">
+  <header class="topo"><svg aria-hidden="true"><use href="#marca"/></svg><p><b>Barbearia Ottoni</b><span id="estado">Vespasiano, MG</span></p></header>
+
+  <section class="agendar" id="agendar" aria-labelledby="t-agendar">
+    <h1 id="t-agendar">Agende seu horário</h1>
+    <ul>
+      <li><a class="linha" target="_blank" rel="noopener" href="https://wa.me/5531996542089?text=Oi!%20Quero%20agendar%20um%20hor%C3%A1rio."><div><b class="nome">WhatsApp</b><span>Fale com a recepção</span></div><svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a></li>
+      <li><a class="linha" target="_blank" rel="noopener" href="https://agendamentos.bestbarbers.app/barbershop/ottoni"><div><b class="nome">Site</b><span>Escolha o dia e a hora</span></div><svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a></li>
+      <li id="app"><div class="linha"><div><b class="nome">Aplicativo</b><span class="lojas"><a target="_blank" rel="noopener" aria-label="Aplicativo para iPhone" href="https://apps.apple.com/br/app/barbearia-ottoni/id6504045889">iPhone</a><a target="_blank" rel="noopener" aria-label="Aplicativo para Android" href="https://play.google.com/store/apps/details?id=barbeariaottoni.bestbarbers.app">Android</a></span></div></div></li>
+    </ul>
+  </section>
+
+  <ul class="casa">
+    <li><a class="linha" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Barbearia+Ottoni,+Av.+Thales+Chagas,+472,+Vespasiano+-+MG&amp;destination_place_id=ChIJkXmmsZmHpgARD45dNX_N-Eg"><div><b class="nome">Como chegar</b><span>Av. Thales Chagas, 472, Názia</span></div><svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a></li>
+    <li><a class="linha" target="_blank" rel="noopener" href="https://search.google.com/local/writereview?placeid=ChIJkXmmsZmHpgARD45dNX_N-Eg"><div><b class="nome">Avaliar no Google</b><span>Conte como foi o seu corte</span></div><svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a></li>
+  </ul>
+</div>
+
+<main>
+  <section class="equipe" aria-labelledby="t-equipe">
+    <h2 id="t-equipe">Equipe</h2>
+    <p>Toque no barbeiro e marque no WhatsApp.</p>
+    <ul id="equipe"></ul>
+  </section>
+
+  <div class="mais">
+    <details><summary class="linha"><b class="nome">Outros serviços</b><i aria-hidden="true"></i></summary><dl id="precos"></dl></details>
+    <details><summary class="linha"><b class="nome">Horário</b><i aria-hidden="true"></i></summary><dl id="semana"></dl></details>
+    <a class="linha" target="_blank" rel="noopener" href="https://wa.me/5531996542089?text=Oi!%20Quero%20saber%20do%20Clube%20Ottoni."><div><b class="nome">Clube Ottoni</b><span>Um valor por mês, sem pagar a cada visita</span></div><svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a>
+    <a class="linha" target="_blank" rel="noopener" href="https://www.instagram.com/barbeariaottoni/"><div><b class="nome">Instagram</b><span>@barbeariaottoni</span></div><svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a>
+  </div>
+
+  <footer class="fim"><p>Estilo não é detalhe.<br>É identidade.</p><svg viewBox="-92.5 -33.7 185 67.4" role="img" aria-label="Marca da Barbearia Ottoni"><use href="#marca" x="-92.5" y="-33.7" width="185" height="67.4"/></svg></footer>
+</main>
+
+<script>
+{
+  // ====== DADOS: troque aqui (os links de agendar, chegar e avaliar estão no HTML acima) ======
+  const WHATS = "5531996542089";
+  // z, c e y = tamanho e posição do rosto na foto
+  const BARBEIROS = [
+    { id:"igor", nome:"Igor", corte:80, barba:70, terapia:80, z:1.3, c:.58, y:"4%" },
+    { id:"kevim", nome:"Kevim", corte:60, barba:55, terapia:65, z:1.3, c:.507, y:"4%" },
+    { id:"luiz", nome:"Luiz", corte:50, barba:45, terapia:55, z:1.3, c:.502, y:"4%" },
+    { id:"italo", nome:"Italo", corte:50, barba:45, terapia:55, z:1.3, c:.583, y:"4%" },
+    { id:"anderson", nome:"Anderson", corte:50, barba:45, terapia:55, z:1.3, c:.497, y:"4%" }
+  ];
+  const SERVICOS = [["Barboterapia", "R$ 55 a 80"], ["Pezinho",15],["Escova",15],["Hidratação",30],["Relaxamento",40],["Pintura",40],["Luzes",90],["Selagem",100],["Platinado",200],["Sobrancelha",25],["Limpeza de pele",50],["Depilação do nariz",25],["Depilação da orelha",25]];
+  // horário por dia da semana (0 = domingo)
+  const HORARIO = [null, ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["08:00","17:00"]];
+  const FOLGAS = [];            // dias em que a casa fecha fora do normal: "2027-02-09"
+  const FERIADOS_ABERTOS = [];  // feriados nacionais em que a casa abre
+  // ============================================================================================
+
+  const $ = id => document.getElementById(id), seta = '<svg class="seta" aria-hidden="true"><use href="#seta"/></svg>';
+  const zap = msg => "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg);
+  $("equipe").innerHTML = BARBEIROS.map(b => `<li><a class="linha" target="_blank" rel="noopener" href="${zap(`Oi! Quero marcar um horário com o ${b.nome}.`)}"><span class="rosto" style="--z:${b.z};--c:${b.c};--y:${b.y}"><img src="imagens/${b.id}.webp" alt=""></span><div><b class="nome">${b.nome}</b><span class="preco"><span>Corte </span><b>R$ ${b.corte}</b> <span>Barba </span><b>R$ ${b.barba}</b></span></div>${seta}</a></li>`).join("");
+  $("precos").innerHTML = SERVICOS.map(([n, v]) => `<div><dt>${n}</dt><dd>${typeof v === "number" ? "R$ " + v : v}</dd></div>`).join("");
+
+  // aplicativo: no celular vai direto para a loja do aparelho; no computador ficam as duas
+  const ap = navigator.userAgent, loja = /Android/i.test(ap) ? 1 : /iPhone|iPad|iPod/.test(ap) || /Macintosh/.test(ap) && navigator.maxTouchPoints > 1 ? 0 : -1;
+  if (loja >= 0) $("app").innerHTML = `<a class="linha" target="_blank" rel="noopener" href="${$("app").querySelectorAll("a")[loja].href}"><div><b class="nome">Aplicativo</b><span>${loja ? "Baixe no Google Play" : "Baixe na App Store"}</span></div>${seta}</a>`;
+
+  // horário, sempre no fuso da barbearia
+  const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"], min = t => { const [a, b] = t.split(":"); return a * 60 + +b; }, hora = t => { const [a, b] = t.split(":"); return +a + "h" + (b === "00" ? "" : b); }, faixa = x => x ? hora(x[0]) + " às " + hora(x[1]) : "Fechado", iso = d => d.toISOString().slice(0, 10);
+  const pascoa = a => { const c = a % 19, s = a / 100 | 0, r = a % 100, h = (19 * c + s - (s / 4 | 0) - ((s - ((s + 8) / 25 | 0) + 1) / 3 | 0) + 15) % 30, l = (32 + 2 * (s % 4) + 2 * (r / 4 | 0) - h - r % 4) % 7, m = (c + 11 * h + 22 * l) / 451 | 0, k = h + l - 7 * m + 114; return new Date(Date.UTC(a, (k / 31 | 0) - 1, k % 31 + 1)); };
+  const feriado = d => { const dia = iso(d), sexta = pascoa(d.getUTCFullYear()); sexta.setUTCDate(sexta.getUTCDate() - 2); return !FERIADOS_ABERTOS.includes(dia) && (["01-01","04-21","05-01","09-07","10-12","11-02","11-15","11-20","12-25"].includes(dia.slice(5)) || dia === iso(sexta)); };
+  const relogio = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone:"America/Sao_Paulo", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hourCycle:"h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const somar = n => new Date(Date.UTC(+p.year, p.month - 1, +p.day + n)), hoje = somar(0), ds = hoje.getUTCDay(), m = p.hour * 60 + +p.minute, folga = FOLGAS.includes(iso(hoje)), h = folga ? null : HORARIO[ds], talvez = h && feriado(hoje);
+    let txt = "Fechado agora";
+    if (talvez) txt = "Feriado, confirme o horário";
+    else if (h && m >= min(h[0]) && m < min(h[1])) txt = "Aberto até " + hora(h[1]);
+    else for (let i = 0; i < 15; i++) { const d = somar(i), f = HORARIO[d.getUTCDay()]; if (!f || FOLGAS.includes(iso(d)) || feriado(d) || (i === 0 && m >= min(f[0]))) continue; txt = "Abre " + (i === 0 ? "hoje" : i === 1 ? "amanhã" : i < 7 ? DIAS[d.getUTCDay()] : "dia " + d.getUTCDate()) + " às " + hora(f[0]); break; }
+    $("estado").textContent = txt;
+    $("semana").innerHTML = [["Segunda a sexta", 1, ds >= 1 && ds <= 5], ["Sábado", 6, ds === 6], ["Domingo", 0, ds === 0]].map(([n, d, eh]) => `<div${eh ? ' class="hoje"' : ""}><dt>${eh ? "Hoje, " + DIAS[ds] : n}</dt><dd>${eh && folga ? "Fechado" : eh && talvez ? "Confirme no WhatsApp" : faixa(HORARIO[d])}</dd></div>`).join("");
+  };
+  relogio(); setInterval(relogio, 30000);
+}
+</script>
+</body>
+</html>
