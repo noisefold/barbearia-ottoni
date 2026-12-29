@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Barbearia Ottoni, em Vespasiano</title>
-<meta name="description" content="Corte, barba e barboterapia em Vespasiano, MG. Veja os barbeiros, os cortes e os preços, e agende seu horário.">
+<meta name="description" content="Agende na Barbearia Ottoni, em Vespasiano, MG: por WhatsApp, site, aplicativo ou Google. Veja os barbeiros, os cortes e os preços.">
 <meta name="theme-color" content="#EDB32A">
 <meta property="og:title" content="Barbearia Ottoni">
 <meta property="og:description" content="Estilo não é detalhe. É identidade.">
@@ -23,7 +23,7 @@
 
 /* Uma ideia por tela. Três cores chapadas: ouro, tinta (a da camiseta) e claro. Um símbolo: o escudo. */
 :root{--ouro:#EDB32A;--tinta:#0E1418;--claro:#F5F2EA;--sobre-tinta:#B9B6AE;
-  --m:18px;--topo:60px;--bt:60px;--vao:14px;--curva:cubic-bezier(.2,0,0,1);--corpo:17px;
+  --m:20px;--topo:60px;--bt:60px;--vao:12px;--curva:cubic-bezier(.2,0,0,1);--rapido:.12s;--padrao:.2s;--marca:.4s;--corpo:17px;
   --g:min(21.5vw,15svh);   /* título de seção */
   --escudo:polygon(0 10%,16% 7.86%,30% 2.14%,50% 0,70% 2.14%,84% 7.86%,100% 10%,100% 84.3%,92% 90%,62% 95%,50% 100%,38% 95%,8% 90%,0 84.3%);
   --solto:polygon(0 -20%,100% -20%,100% 84.3%,92% 90%,62% 95%,50% 100%,38% 95%,8% 90%,0 84.3%)}
@@ -37,51 +37,69 @@ h1,h2,h3,.voz{font:800 var(--g)/.86 Titulo,Impact,sans-serif;letter-spacing:-.01
 section,footer{position:relative;overflow-x:clip}
 .ouro{background:var(--ouro)} .tinta{background:var(--tinta);color:var(--claro)}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.pular{position:fixed;left:0;top:0;z-index:30;padding:14px var(--m);background:var(--tinta);color:var(--claro);transform:translateY(-110%)} .pular:focus{transform:none}
+.pular{position:fixed;left:0;top:0;z-index:30;padding:16px var(--m);background:var(--tinta);color:var(--claro);transform:translateY(-110%)} .pular:focus{transform:none}
 /* o botão não é caixa: é a próxima linha da frase, na letra do título, com a seta no traço da marca e o filete de 4 px */
-.botao{--f:min(12.6vw,50px);display:flex;align-items:center;justify-content:space-between;gap:.2em;min-height:60px;padding:.06em 0 0;font:800 var(--f)/1 Titulo,Impact,sans-serif;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;color:var(--ouro);border-bottom:4px solid;transition:color .2s var(--curva)} .seta{flex:none;width:.72em;height:.576em;margin-top:-.06em;transition:transform .2s var(--curva)}
-@media (hover:hover){.botao:hover,.abre:has(#principal:hover) .copia{color:var(--claro)} .botao:hover .seta,.abre:has(#principal:hover) .copia .seta{transform:translateX(.1em)}} .botao:active,.abre:has(#principal:active) .copia{color:var(--claro)}
+.botao{--f:min(12.6vw,50px);display:flex;align-items:center;justify-content:space-between;gap:.2em;min-height:60px;padding:.06em 0 0;font:800 var(--f)/1 Titulo,Impact,sans-serif;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;color:var(--ouro);border-bottom:4px solid;transition:color var(--padrao) var(--curva)} .seta{flex:none;width:.72em;height:.576em;margin-top:-.06em;transition:transform var(--padrao) var(--curva)}
+@media (hover:hover){.botao:hover{color:var(--claro)} .botao:hover .seta{transform:translateX(.1em)}} .botao:active{color:var(--claro)}
 
 /* ---------- topo ---------- */
-.topo{position:fixed;z-index:10;inset:0 0 auto;height:var(--topo);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--claro);color:var(--tinta);transition:background-color .25s var(--curva),color .25s var(--curva)}
+.topo{position:fixed;z-index:10;inset:0 0 auto;height:var(--topo);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--claro);color:var(--tinta);transition:background-color var(--padrao) var(--curva),color var(--padrao) var(--curva)}
 .topo[data-campo=ouro]{background:var(--ouro)} .topo[data-campo=tinta]{background:var(--tinta);color:var(--claro)}
-.topo>*{height:100%;display:flex;align-items:center;font-weight:600} .topo button{padding:0 var(--m);justify-self:start} .topo .agendar{padding:0 var(--m);justify-self:end} .topo .lado{display:flex;align-items:center;font-weight:400} .topo .lado>*{height:100%;display:flex;align-items:center;font-weight:600} .topo .lado:last-child{justify-self:end} .topo .lado span{display:none;font-weight:400}
+.topo>*{height:100%;display:flex;align-items:center;font-weight:600} .topo button{padding:0 var(--m)} .topo>button{justify-self:start} .topo .agendar{padding:0 var(--m);justify-self:end} .topo .lado{display:flex;align-items:center;font-weight:400} .topo .lado>*{height:100%;display:flex;align-items:center;font-weight:600} .topo .lado:last-child{justify-self:end} .topo .lado span{display:none;font-weight:400}
 /* a marca é a costura do topo: duas metades, cada uma na cor do seu lado. A cada parte nova ela gira 180° e segue igual */
-.topo .marca{--ml:88px;margin:0 8px} .topo .marca i{position:relative;overflow:hidden;width:calc(var(--ml)/2);height:100%;transition:color .25s var(--curva)} .topo .marca svg{position:absolute;left:0;top:0;width:var(--ml);height:100%;transform:rotate(var(--giro,0deg));transition:transform .6s var(--curva)} .topo .marca i+i svg{left:auto;right:0} .topo span.marca i{width:var(--ml)}
-.topo::before{content:"";position:absolute;inset:0 0 0 50%;height:auto;background:var(--ouro);transform:scaleX(0);transform-origin:100% 0;transition:transform .25s var(--curva)} .topo>*{position:relative} .topo[data-campo=meio]{background:var(--tinta);color:var(--claro)} .topo[data-campo=meio]::before{transform:none} .topo[data-campo=meio] :is(.marca i+i,.lado:last-child){color:var(--tinta)}
-.topo{translate:0 0} .topo.some:not(:focus-within){translate:0 -101%} header.topo{transition:background-color .25s var(--curva),color .25s var(--curva),translate .3s var(--curva)} #onde{transition:opacity .16s linear} #onde.troca{opacity:0}
+.topo .marca{--ml:88px;margin:0 8px} .topo .marca i{position:relative;overflow:hidden;width:calc(var(--ml)/2);height:100%;transition:color var(--padrao) var(--curva)} .topo .marca svg{position:absolute;left:0;top:0;width:var(--ml);height:100%;transform:rotate(var(--giro,0deg));transition:transform .6s var(--curva)} .topo .marca i+i svg{left:auto;right:0}
+.topo::before{content:"";position:absolute;inset:0 0 0 50%;height:auto;background:var(--ouro);transform:scaleX(0);transform-origin:100% 0;transition:transform var(--padrao) var(--curva)} .topo>*{position:relative} .topo[data-campo=meio]{background:var(--tinta);color:var(--claro)} .topo[data-campo=meio]::before{transform:none} .topo[data-campo=meio] :is(.marca i+i,.lado:last-child){color:var(--tinta)}
+.topo{translate:0 0} .topo.some:not(:focus-within){translate:0 -101%} header.topo{transition:background-color var(--padrao) var(--curva),color var(--padrao) var(--curva),translate var(--padrao) var(--curva)} #onde{transition:opacity var(--rapido) linear} #onde.troca{opacity:0} header .agendar{transition:opacity var(--padrao) linear,visibility 0s} header.lista .agendar{opacity:0;visibility:hidden;transition-delay:0s,.2s} /* com os caminhos na tela, o Agendar do topo sobra */
 
 /* ---------- o disco: dois campos e a marca na costura. Gira 180°: a marca volta igual, as cores trocam de lado ---------- */
 .disco{position:absolute;left:50%;top:var(--cy,50%);width:0;height:0;--mw:calc(min(88vw,120svh)*var(--z,1))} .disco i{position:absolute;left:-250vmax;top:-250vmax;width:500vmax;height:500vmax;background:var(--tinta);will-change:transform} .disco i+i{top:0;height:250vmax;background:var(--ouro)}
 .disco svg{position:absolute;will-change:transform;width:var(--mw);height:calc(var(--mw)*.3644);left:calc(var(--mw)/-2);top:calc(var(--mw)*-.1822)}
-.pano .disco{display:none} .entra .pano .disco{display:block;animation:gira .85s var(--curva) .16s both} @keyframes gira{to{transform:rotate(180deg)}} .entra .cartaz{animation-delay:calc(var(--espera,.6s) + var(--i)*.06s)} .entra header.topo{animation:desce .4s var(--curva) .8s backwards} .ergue .disco{display:none!important}
+.pano .disco{display:none} .entra .pano .disco{display:block;animation:gira .7s var(--curva) .1s both} @keyframes gira{to{transform:rotate(180deg)}} .entra header.topo{animation:desce var(--marca) var(--curva) .5s backwards} .ergue .disco{display:none!important}
 
-/* ---------- abertura: os cinco, borda a borda. A tela é cortada em tiras que sobem ---------- */
-.abre{--pano:max(100svh,500px);--pista:26svh;z-index:2;height:calc(var(--pano) + var(--pista));margin-bottom:calc(var(--pano)*-1);pointer-events:none;--l1:18.5svh;--l2:29svh;--fr:calc(100% - var(--topo) - var(--l1) - var(--l2))}
-.pano{--cy:calc(var(--topo) + var(--l1) + var(--l2)*.93);position:sticky;top:0;height:var(--pano);overflow:clip} .abre:not(.ergue) .pano{pointer-events:auto}
+/* ---------- abertura: agendar vem primeiro (pedido do Igor). Dois campos: em cima, por onde agendar; embaixo, onde fica ---------- */
+.abre{--pano:max(100svh,440px);--pista:88svh;z-index:2;height:calc(var(--pano) + var(--pista));margin-bottom:calc(var(--pano)*-1);pointer-events:none;--lt2:calc(100svh - var(--topo) - .56*(var(--w,100vw) - 2*var(--m)) - 48px);--l1:min(.4*var(--lt2),42vw);--l2:min(.6*var(--lt2),70vw);
+  --fl:min(calc((var(--w,100vw) - 2*var(--m))/var(--ll,7.2)),9svh);--bh:calc(var(--fl)*.76 + 66px)}
+.pano{--cy:calc(100% - var(--bh));position:sticky;top:0;height:var(--pano);overflow:clip} .abre:not(.ergue) .pano{pointer-events:auto}
 #vao{display:block;height:var(--vao)} .menor{position:absolute;width:0;height:0;overflow:hidden} .regua{position:absolute;visibility:hidden;font-size:200px;line-height:1;white-space:nowrap}
-.tira{position:absolute;top:0;height:calc(100% + 2px);overflow:hidden;will-change:transform} .tira,#principal{transition:transform .5s var(--curva) calc(var(--o,2)*.05s)} .ergue .tira{transform:translateY(-101%)} .ergue #principal{transform:translateY(-110svh)} /* faixas chapadas numa pintura só: ouro sobre tinta deixava um fio quando a emenda caía no meio de um pixel */
-.cartaz{--a:calc(var(--topo) + var(--l1));--b:var(--l2);position:absolute;top:0;height:100%;width:var(--w,100vw);background:linear-gradient(var(--ouro) 0 calc(var(--a)*.93),var(--tinta) 0 var(--a),var(--ouro) 0 calc(var(--a) + var(--b)*.93),var(--tinta) 0);animation:chega .8s var(--curva) calc(var(--i)*.09s) both} @keyframes chega{from{transform:translateY(101%)}}
+.agenda{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) var(--bh);padding-top:var(--topo);background:linear-gradient(var(--ouro) var(--cy),var(--tinta) 0);transition:visibility 0s}
+.monta .agenda{visibility:hidden;pointer-events:none;transition-delay:.8s} .ergue .agenda{transition-delay:0s}
+.agenda>*{position:relative} .agenda>.disco{position:absolute}
+.por{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px var(--m) 12px;line-height:20px;white-space:nowrap} .por b{font-weight:600}
+/* cada caminho é uma palavra de cartaz com o que acontece embaixo. A célula inteira é o alvo e troca de campo ao toque */
+.vias{display:grid;grid-auto-rows:minmax(0,1fr)} .vias li{position:relative;overflow:hidden;border-top:4px solid}
+.via{position:relative;overflow:hidden;height:100%;min-height:72px;display:flex;flex-direction:column;justify-content:space-between;padding:var(--pv,12px) var(--m) calc(var(--pv,12px) - 4px);background:var(--campo,var(--ouro));transition:color var(--padrao) var(--curva)}
+.via::before{content:"";position:absolute;inset:0;background:var(--acende,var(--tinta));transform:translateY(101%);transition:transform var(--padrao) var(--curva)} .via>*{position:relative}
+.via>b{font:800 var(--fv)/.72 Titulo,Impact,sans-serif;letter-spacing:-.015em;text-transform:uppercase;white-space:nowrap;padding-top:.02em} .via>span{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:26px;line-height:22px;white-space:nowrap} .via .seta{width:32px;height:26px;margin:0}
+a.via:active,.via:has(a:active){color:var(--letra,var(--ouro))} a.via:active::before,.via:has(a:active)::before{transform:none} a.via:focus-visible{outline-offset:-7px}
+.via>span:has(a){justify-content:flex-start;gap:32px} .via>span a{display:flex;align-items:center;min-height:44px;margin:-11px 0;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
+@media (hover:hover){a.via:hover,.via:has(a:hover){color:var(--letra,var(--ouro))} a.via:hover::before,.via:has(a:hover)::before{transform:none} a.via:hover .seta{transform:translateX(6px)}}
+.agenda{--fv:min(calc((var(--w,100vw) - 2*var(--m))/var(--lv,4)),calc(((var(--pano) - var(--topo) - 36px - var(--bh))/4 - 56px)/.72))}
+.local{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 var(--m);color:var(--claro);transition:color var(--padrao) var(--curva)} .local b{font:800 var(--fl)/.76 Titulo,Impact,sans-serif;letter-spacing:-.015em;text-transform:uppercase;white-space:nowrap} .local>span{display:flex;align-items:center;justify-content:space-between;gap:16px;line-height:22px;white-space:nowrap;color:var(--sobre-tinta)} .local em{font-style:normal;font-weight:600;display:flex;align-items:center;gap:12px;color:var(--ouro)} .local .seta{width:32px;height:26px;margin:0} .local:active{color:var(--ouro)} .local:focus-visible{outline-offset:-7px} @media (hover:hover){.local:hover{color:var(--ouro)} .local:hover .seta{transform:translateX(6px)}}
+/* a chegada: o disco gira e os caminhos sobem por cima dele, cada um na sua casa */
+.entra .via{animation:chega .5s var(--curva) calc(.42s + var(--i)*.07s) both} .entra .folha .via{animation-delay:calc(.06s + var(--i)*.05s)} .entra .local{animation:chega .5s var(--curva) .7s both} .entra .agenda .local{background:var(--tinta)} .entra .por{animation:aparece var(--marca) var(--curva) .5s both} @keyframes chega{from{transform:translateY(101%)}} @keyframes aparece{from{opacity:0;transform:translateY(12px)}}
+
+/* ---------- a equipe: os cinco sobem em tiras por cima do agendamento e, adiante, saem para as cartas ---------- */
+.tira{position:absolute;top:0;height:calc(100% + 2px);overflow:hidden;will-change:transform;transform:translateY(101%);transition:transform .5s var(--curva) calc(var(--o,2)*.05s)} .monta .tira{transform:none} .monta.ergue .tira{transform:translateY(-101%)} .ja .tira,.ja .agenda{transition:none} /* faixas chapadas numa pintura só: ouro sobre tinta deixava um fio quando a emenda caía no meio de um pixel */
+.cartaz{--a:calc(var(--topo) + var(--l1));--b:var(--l2);position:absolute;top:0;height:100%;width:var(--w,100vw);will-change:transform;background:linear-gradient(var(--ouro) 0 calc(var(--a)*.93),var(--tinta) 0 var(--a),var(--ouro) 0 calc(var(--a) + var(--b)*.93),var(--tinta) 0)}
 .caras{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:calc(var(--topo) + var(--l1)) var(--l2)}
-.cara{position:relative;margin-right:-1px;overflow:hidden;grid-column:span 2;--pw:33.34vw;--lh:var(--l1);--cima:calc(var(--topo) + 2px)} .cara:nth-child(n+4){grid-column:span 3;--pw:50vw;--lh:var(--l2);--cima:14px}
-.cara img{position:absolute;top:var(--cima);left:50%;height:calc(max(var(--lh)*2.2,var(--pw)/.38)*var(--t));width:auto;transform:translateX(calc(var(--c)*-100%))}
+.cara{position:relative;margin-right:-1px;overflow:hidden;grid-column:span 2;--pw:33.34vw;--lh:var(--l1);--cima:calc(var(--topo) + 2px)} .cara:nth-child(n+4){grid-column:span 3;--pw:50vw;--lh:var(--l2);--cima:max(14px,calc(var(--l2) - 63vw))}
+.cara img{position:absolute;top:var(--cima);left:50%;height:calc(min(max(var(--lh)*2.2,var(--pw)/.38),var(--pw)/.36)*var(--t));width:auto;transform:translateX(calc(var(--c)*-100%))}
 .cara::after{content:"";position:absolute;inset:auto 0 0;height:7%;background:var(--tinta)}
-.frase{position:absolute;left:var(--m);bottom:calc(var(--bt) + 62px);color:var(--claro);font-size:min(calc((var(--w,100vw) - 2*var(--m))/var(--lf,4.7)),calc((100svh - var(--topo) - var(--l1) - var(--l2) - var(--bt) - 74px)/2.62));white-space:nowrap} .frase span{display:block} .frase .so-largo{display:none}
-.abre .botao{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:42px} .info{position:absolute;left:var(--m);right:var(--m);bottom:11px;display:flex;justify-content:space-between;color:var(--claro);font-size:15px;line-height:20px;white-space:nowrap} #principal,#principal:is(:hover,:active){color:transparent} .botao:focus-visible{outline-offset:6px} #principal:focus-visible{outline-color:var(--ouro)} @keyframes aparece{from{opacity:0;transform:translateY(24px)}}
+.frase{position:absolute;left:var(--m);bottom:24px;color:var(--claro);font-size:min(calc((var(--w,100vw) - 2*var(--m))/var(--lf,4.7)),calc((100svh - var(--topo) - var(--l1) - var(--l2) - 40px)/2.78));white-space:nowrap} .frase span{display:block;line-height:.94} .frase .so-largo{display:none}
 
 /* ---------- o time ---------- */
 .time{padding:calc(var(--topo) + 44px) 0 88px} .time h2,.time p{padding:0 var(--m)} .time p{margin-top:16px}
-.cartas{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:44px 13vw 12px;margin-top:0;--cw:min(74vw,calc((100svh - var(--topo) - 130px)/1.4))} .cartas::-webkit-scrollbar{display:none}
+.cartas{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:44px 13vw 12px;margin-top:0;--cw:min(74vw,calc((100svh - var(--topo) - 130px)/1.4))} .cartas::-webkit-scrollbar{display:none}
 .carta{flex:0 0 var(--cw);height:calc(var(--cw)*1.4);scroll-snap-align:center;perspective:1400px}
 .gira{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s var(--curva)} .virada .gira{transform:rotateY(180deg)}
 /* o Safari mostra o avesso mesmo com backface-visibility: quem troca o lado é a opacidade, no instante em que a carta está de perfil (20% do tempo, nesta curva) */
-.frente,.verso{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:opacity 0s .12s} .verso,.virada .frente{opacity:0} .virada .verso{opacity:1}
+.frente,.verso{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:opacity 0s calc(.6s*.2)} .verso,.virada .frente{opacity:0} .virada .verso{opacity:1}
 .escudo{position:absolute;inset:0;clip-path:var(--escudo);background:var(--ouro)}
-.foto{position:absolute;inset:0;overflow-x:clip;clip-path:var(--solto)} .foto img{position:absolute;left:50%;top:-4%;height:calc(var(--cw)*2.62*var(--t));transform:translateX(calc(var(--c)*-100%));transition:scale .4s var(--curva);transform-origin:50% 0}
+.foto{position:absolute;inset:0;overflow-x:clip;clip-path:var(--solto)} .foto img{position:absolute;left:50%;top:-4%;height:calc(var(--cw)*2.62*var(--t));transform:translateX(calc(var(--c)*-100%));transition:scale var(--marca) var(--curva);transform-origin:50% 0}
 .foto::after{content:"";position:absolute;left:0;right:0;top:73.5%;bottom:0;background:var(--tinta)}
 .frente b{position:absolute;inset:74% 0 auto;text-align:center;color:var(--claro);font:800 calc(var(--cw)*.25)/1 Titulo,Impact,sans-serif;letter-spacing:-.015em;text-transform:uppercase}
 .verso{transform:rotateY(180deg);clip-path:var(--escudo);background:var(--tinta);color:var(--claro);padding:19% 12% 0;cursor:pointer} .verso h3{font-size:calc(var(--cw)*.25);line-height:.8;color:var(--ouro)}
-.verso dl{margin-top:9%} .verso div{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #fff3;padding:3.4% 0 2.6%} .verso dd{font:800 calc(var(--cw)*.125)/1 Titulo,Impact,sans-serif} .verso small{font-size:.5em;margin-right:.15em;vertical-align:.5em}
+.verso dl{margin-top:9%} .verso div{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #fff3;padding:3.4% 0 2.6%} .verso dd{font:800 calc(var(--cw)*.125)/1 Titulo,Impact,sans-serif;font-variant-numeric:tabular-nums} .verso small{font-size:.5em;margin-right:.15em;vertical-align:.5em}
 .verso .botao{--f:calc(var(--cw)*.1);width:100%;margin-top:4%;min-height:52px;border-width:3px}
 .filete{height:4px;margin:28px var(--m) 0;background:#D8D3C6;overflow:hidden} .filete i{display:block;width:20%;height:100%;background:var(--tinta)}
 .frente:active .foto img{scale:1.03}
@@ -94,83 +112,90 @@ section,footer{position:relative;overflow-x:clip}
 /* ---------- cortes: um cartaz só de palavras. Cada uma é um pedido ---------- */
 .cortes{padding:calc(var(--topo) + 20px) var(--m) 72px} .cortes p{font-weight:600} .palavroes{margin-top:20px;font:800 60px/.84 Titulo,Impact,sans-serif;letter-spacing:-.015em;text-transform:uppercase}
 .palavroes li{letter-spacing:-.015em;line-height:calc(.71em + var(--vao));will-change:transform;display:flex;justify-content:space-between;white-space:nowrap;font-size:calc((var(--w,100vw) - 2*var(--m))/var(--l));margin:0 calc(var(--d)*-1em) 0 calc(var(--e)*-1em)}
-.palavroes button{text-transform:inherit;letter-spacing:inherit;display:flex;align-items:center;min-height:44px;transition:color .15s var(--curva)}
+.palavroes button{text-transform:inherit;letter-spacing:inherit;display:flex;align-items:center;min-height:44px;transition:color var(--rapido) var(--curva)}
 @media (hover:hover){.palavroes:hover button,.menu ul:hover a{color:#5E4409} .palavroes button:hover,.menu ul a:hover{color:var(--tinta)}} .palavroes button:active,.menu ul a:active{color:#5E4409}
 
 /* ---------- o pedido: corte, com quem e quanto, antes de sair para o WhatsApp ---------- */
-.pedido{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:100svh;border:0;background:var(--claro);color:var(--tinta);padding:22px var(--m) calc(22px + env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;--sw:calc((100vw - 2*var(--m) - 4*8px)/5)}
-.pedido,.pedido::backdrop{transition:transform .32s var(--curva),opacity .2s linear,overlay .32s allow-discrete,display .32s allow-discrete} .pedido{transform:translateY(100%)} .pedido::backdrop{background:var(--tinta);opacity:0} .pedido[open]{transform:none} .pedido[open]::backdrop{opacity:.62}
+.pedido{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:100svh;border:0;background:var(--claro);color:var(--tinta);padding:24px var(--m) calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;--sw:calc((100vw - 2*var(--m) - 4*8px)/5)}
+.pedido,.pedido::backdrop{transition:transform var(--marca) var(--curva),opacity var(--padrao) linear,overlay var(--marca) allow-discrete,display var(--marca) allow-discrete} .pedido{transform:translateY(100%)} .pedido::backdrop{background:var(--tinta);opacity:0} .pedido[open]{transform:none} .pedido[open]::backdrop{opacity:.62}
 @starting-style{.pedido[open]{transform:translateY(100%)} .pedido[open]::backdrop{opacity:0}}
 .pedido .linha{display:flex;justify-content:space-between;align-items:center} .pedido .linha p{font-weight:600} .pedido .linha button{min-height:44px;min-width:44px;font-weight:600;text-align:right}
-.conta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 18px;padding:6px 0 14px;border-bottom:4px solid} .conta h2{font-size:min(15.5vw,74px);line-height:.9;white-space:nowrap} .conta p{font:800 min(11vw,54px)/.9 Titulo,Impact,sans-serif;letter-spacing:-.015em;white-space:nowrap} .conta small{font-size:.42em;vertical-align:.9em;margin-right:.14em} .conta em{font:600 var(--corpo)/1.3 Texto,system-ui,sans-serif;letter-spacing:0} .conta i{font-style:normal;font-size:.6em;margin:0 .18em}
-.quem{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0 20px}
-.quem button{text-align:center;min-width:44px} .quem b{display:block;font:800 clamp(15px,calc(var(--sw)*.275),40px)/1 Titulo,Impact,sans-serif;letter-spacing:-.01em;text-transform:uppercase;padding:9px 0 4px;transition:background-color .2s var(--curva),color .2s var(--curva)} .quem span{display:block;font-weight:600;line-height:1.2;padding-bottom:8px;transition:background-color .2s var(--curva),color .2s var(--curva)}
+.conta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;padding:4px 0 16px;border-bottom:4px solid} .conta h2{font-size:min(15.5vw,72px);line-height:.9;white-space:nowrap} .conta p{font:800 min(11vw,56px)/.9 Titulo,Impact,sans-serif;letter-spacing:-.015em;white-space:nowrap} .conta small{font-size:.42em;vertical-align:.9em;margin-right:.14em} .conta em{font:600 var(--corpo)/1.3 Texto,system-ui,sans-serif;letter-spacing:0} .conta i{font-style:normal;font-size:.6em;margin:0 .18em}
+.quem{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 20px}
+.quem button{text-align:center;min-width:44px} .quem b{display:block;font:800 clamp(15px,calc(var(--sw)*.275),40px)/1 Titulo,Impact,sans-serif;letter-spacing:-.01em;text-transform:uppercase;padding:8px 0 4px;transition:background-color var(--padrao) var(--curva),color var(--padrao) var(--curva)} .quem span{display:block;font-weight:600;line-height:1.2;padding-bottom:8px;transition:background-color var(--padrao) var(--curva),color var(--padrao) var(--curva)}
 .quem .busto{height:min(calc(var(--sw)*1.32),30svh);aspect-ratio:1/1.32;margin:0 auto} .quem [aria-pressed=true] :is(b,span){background:var(--tinta);color:var(--claro)} .quem.escolhido [aria-pressed=false] .busto{--fundo:#D8D3C6}
-.pedido>.botao{--f:min(11.8vw,50px);position:sticky;bottom:0;width:100%;min-height:68px;background:var(--claro)} .pedido>.botao,.pedido>.botao:is(:hover,:active){color:var(--tinta)} .pedido>.botao{transition:border-color .2s var(--curva)} .pedido>.botao:active{border-color:var(--ouro)} @media (hover:hover){.pedido>.botao:hover{border-color:var(--ouro)} .quem button:hover .busto img{scale:1.05}}
+.pedido>.botao{--f:min(11.8vw,50px);position:sticky;bottom:0;width:100%;min-height:68px;background:var(--claro)} .pedido>.botao,.pedido>.botao:is(:hover,:active){color:var(--tinta)} .pedido>.botao{transition:border-color var(--padrao) var(--curva)} .pedido>.botao:active{border-color:var(--ouro)} @media (hover:hover){.pedido>.botao:hover{border-color:var(--ouro)} .quem button:hover .busto img{scale:1.05}}
+/* a folha do Agendar: os mesmos caminhos da abertura */
+.folha{background:var(--ouro);padding:8px 0 env(safe-area-inset-bottom,0px)} .folha .linha{padding:0 var(--m)} .folha .vias{grid-auto-rows:auto} .folha .via{height:max(88px,min(15.5svh,132px));--fv:min(calc((100vw - 2*var(--m))/var(--lv,4)),calc((max(88px,min(15.5svh,132px)) - 52px)/.72))}
 /* busto: o escudo pequeno com o rosto */
-.busto{position:relative;display:block;overflow:hidden;clip-path:var(--escudo);background:var(--fundo,var(--ouro));transition:background-color .2s var(--curva)} .busto img{position:absolute;top:6%;left:50%;height:calc(240%*var(--t));transform:translateX(calc(var(--c)*-100%));transform-origin:50% 0;transition:scale .4s var(--curva)}
+.busto{position:relative;display:block;overflow:hidden;clip-path:var(--escudo);background:var(--fundo,var(--ouro));transition:background-color var(--padrao) var(--curva)} .busto img{position:absolute;top:6%;left:50%;height:calc(240%*var(--t));transform:translateX(calc(var(--c)*-100%));transform-origin:50% 0;transition:scale var(--marca) var(--curva)}
 
 /* ---------- preços ---------- */
 .precos{padding:calc(var(--topo) + 28px) var(--m) 72px}
-.tabela{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:36px;text-align:left} .tabela th{font-weight:600} .tabela thead th{padding:0 12px 12px 0;vertical-align:top;line-height:1.25} .tabela thead tr{border-bottom:4px solid} .tabela tbody tr+tr{border-bottom:1px solid} .tabela tbody th{font-weight:400;padding:18px 0 2px}
+.tabela{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:36px;text-align:left} .tabela th{font-weight:600} .tabela thead th{padding:0 12px 16px 0;vertical-align:top;line-height:1.25} .tabela :is(thead th,td){position:relative} .tabela :is(thead th,td)::after{content:"";position:absolute;left:0;right:-1px;bottom:0;height:1px;background:currentColor} .tabela thead th::after{height:4px} .tabela :is(th,td):last-child::after{right:0} .tabela tbody th{font-weight:400;padding:16px 0 4px}
 .rostos{display:flex;gap:4px;margin-bottom:12px} .rostos .busto{width:32px;height:42px}
-.tabela td{padding-bottom:12px;font:800 76px/.86 Titulo,Impact,sans-serif;letter-spacing:-.02em} .tabela small{font-size:.34em;vertical-align:1.1em;margin-right:.12em;letter-spacing:0}
-.mais{margin-top:20px} .mais summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:60px;font:800 30px/1 Titulo,Impact,sans-serif;text-transform:uppercase;border-bottom:4px solid} .mais summary::-webkit-details-marker{display:none}
+.tabela td{padding-bottom:12px;font:800 72px/.86 Titulo,Impact,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums} .tabela small{font-size:.34em;vertical-align:1.1em;margin-right:.12em;letter-spacing:0}
+.mais{margin-top:20px} .mais summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:60px;font:800 32px/1 Titulo,Impact,sans-serif;text-transform:uppercase;border-bottom:4px solid} .mais summary::-webkit-details-marker{display:none}
 .mais summary::after{content:"+";font-size:44px} .mais[open] summary::after{content:"–"}
-.lista{columns:1} .lista li{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid;padding:11px 0 9px;break-inside:avoid} .lista b{font:800 30px/1 Titulo,Impact,sans-serif} .lista small{font-size:.6em;margin-right:.2em}
+.lista{columns:1} .lista li{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid;padding:12px 0 8px;break-inside:avoid} .lista b{font:800 32px/1 Titulo,Impact,sans-serif;font-variant-numeric:tabular-nums} .lista small{font-size:.6em;margin-right:.2em}
 
 /* ---------- clube ---------- */
-.clube{--fc:min(calc((var(--w,100vw) - 2*var(--m))/var(--lc,3.6)),35svh);--alto:calc(var(--topo) + 24px);--s:calc(var(--alto) + var(--fc)*1.235);padding:var(--alto) 0 72px;background:linear-gradient(var(--tinta) var(--s),var(--ouro) 0)} .clube .solo{top:var(--s)}
-.clube h2{font-size:var(--fc);white-space:nowrap;padding:.2em var(--m) 0;margin-top:-.2em;color:transparent;background:linear-gradient(var(--claro) 1.435em,var(--tinta) 0);-webkit-background-clip:text;background-clip:text} .clube p{max-width:25em;margin:30px var(--m) 32px;font-size:20px;font-weight:600;line-height:1.35;text-wrap:pretty} .planos{margin:0 var(--m)}
-.planos{border-top:4px solid} .planos li+li{border-top:1px solid} .planos a{display:grid;grid-template-columns:1fr auto;align-content:center;align-items:baseline;column-gap:16px;min-height:72px;padding:14px 0 10px;transition:color .2s var(--curva)} .planos b{font:800 46px/.9 Titulo,Impact,sans-serif;letter-spacing:-.015em;text-transform:uppercase} .planos em{font-style:normal;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em} .planos span{grid-column:1/-1;text-wrap:balance;line-height:1.3;margin-top:4px} .planos span:empty{display:none} .planos a:active{color:#5E4409} @media (hover:hover){.planos:hover a{color:#5E4409} .planos a:hover{color:var(--tinta)}}
+.clube{--fc:min(calc((var(--w,100vw) - 2*var(--m))/var(--lc,3.6)),35svh);--alto:calc(var(--topo) + 24px);--s:calc(var(--alto) + var(--fc)*1.315);padding:var(--alto) 0 72px;background:linear-gradient(var(--tinta) var(--s),var(--ouro) 0)} .clube .solo{top:var(--s)}
+.clube h2{font-size:var(--fc);line-height:.94;white-space:nowrap;padding:.2em var(--m) 0;margin-top:-.2em;color:transparent;background:linear-gradient(var(--claro) 1.515em,var(--tinta) 0);-webkit-background-clip:text;background-clip:text} .clube p{margin:32px var(--m);text-wrap:pretty} .clube p b{display:block;max-width:20em;margin-bottom:12px;font-size:24px;font-weight:600;line-height:1.3} .clube p span{display:block;max-width:26em} .planos{margin:0 var(--m)}
+.planos{border-top:4px solid} .planos li+li{border-top:1px solid} .planos a{display:grid;grid-template-columns:1fr auto;align-content:center;align-items:baseline;column-gap:16px;min-height:72px;padding:16px 0 12px;transition:color var(--padrao) var(--curva)} .planos b{font:800 54px/.86 Titulo,Impact,sans-serif;letter-spacing:-.015em;text-transform:uppercase} .planos .seta{width:32px;height:26px;margin:0;align-self:center} .planos span{grid-column:1/-1;text-wrap:balance;line-height:1.3;margin-top:4px} .planos span:empty{display:none} .planos a:active{color:#5E4409} @media (hover:hover){.planos:hover a{color:#5E4409} .planos a:hover{color:var(--tinta)} .planos a:hover .seta{transform:translateX(6px)}}
 
 /* ---------- onde fica: o escudo é a janela, e se abre até tomar a tela ---------- */
-.casa{height:calc(100lvh + 92svh);margin-top:-1px;background:var(--claro);--ch:min(calc(100svh - var(--bt) - 32px - var(--topo) - 28px - 1.72*var(--g) - 22px),120vw)} .marco{position:absolute;top:60svh;left:0;width:1px;height:1px} .solo{position:absolute;left:0;top:0;width:1px;height:36svh} .solo+.solo{top:36svh;height:auto;bottom:0} .palco{position:sticky;top:0;height:100lvh;overflow:clip}
-.casa h2 .so-largo{display:none} .casa h2,.casa .botao{transition:opacity .25s linear,color .2s var(--curva)} .casa .antes{opacity:0;pointer-events:none} .casa .botao{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:calc(100lvh - 100svh + 24px)}
+.casa{height:calc(100lvh + 92svh);margin-top:-1px;background:linear-gradient(var(--ouro) 4px,var(--claro) 0);--ch:min(calc(100svh - var(--bt) - 32px - var(--topo) - 28px - 1.72*var(--g) - 22px),120vw)} .marco{position:absolute;top:60svh;left:0;width:1px;height:1px} .solo{position:absolute;left:0;top:0;width:1px;height:36svh} .solo+.solo{top:36svh;height:auto;bottom:0} .palco{position:sticky;top:0;height:100lvh;overflow:clip}
+.casa h2 .so-largo{display:none} .casa h2,.casa .botao{transition:opacity var(--padrao) linear,color var(--padrao) var(--curva)} .casa .antes{opacity:0;pointer-events:none} .bairro{position:absolute;z-index:2;left:var(--m);bottom:calc(100lvh - 100svh + 24px + max(60px,1em) + 8px);color:var(--sobre-tinta);transition:opacity var(--padrao) linear} .casa .botao{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:calc(100lvh - 100svh + 24px)}
 .casa h2{position:absolute;left:var(--m);top:calc(var(--topo) + 28px)}
 .camera{position:absolute;bottom:calc(100lvh - 100svh + var(--bt) + 32px);right:0;left:0;height:var(--ch);will-change:transform;transform-origin:50% 60%} .camera img{position:absolute;left:0;top:0;height:100%;width:auto}
 .camera::before{content:"";position:absolute;left:-100vw;right:-100vw;top:59.6%;height:300%;background:var(--tinta)} .camera::after{content:"";position:absolute}
 .janela{position:absolute;inset:0;width:100%;height:100%;will-change:transform;pointer-events:none}
 
 /* ---------- rodapé ---------- */
-.fim{overflow:clip;margin-top:-1px} .contato{padding:calc(var(--topo) + 28px) var(--m) 28px} .fim .voz{display:block;font-size:46px;line-height:.9;margin-bottom:6px} .ir{display:block;color:var(--sobre-tinta);transition:color .2s var(--curva)} .ir .voz{color:var(--claro);transition:color .2s var(--curva)} .ir:active .voz{color:var(--ouro)} @media (hover:hover){.ir:hover .voz{color:var(--ouro)}}
-.grade{display:grid;gap:26px} .fim dl div{white-space:nowrap;display:flex;gap:18px;justify-content:space-between;color:var(--sobre-tinta);padding:3px 0} .fim .hoje{color:var(--claro);font-weight:600} .fim .hoje dt::before{content:"Hoje, "}
-.fim .nota{color:var(--sobre-tinta);max-width:34em;margin-top:36px;text-wrap:pretty} .aviso{margin-top:8px;font-weight:600}
-.volta{position:relative;height:calc(100lvh + 105svh);--cy:calc((100svh - var(--bt) + 24px)/2)} .volta .solo{top:52svh} .volta .disco{will-change:transform} .volta .botao{position:absolute;left:var(--m);right:var(--m);bottom:calc(100lvh - 100svh + 24px);transition:opacity .25s linear,color .2s var(--curva)} .volta .antes{opacity:0;pointer-events:none}
+.fim{overflow:clip;margin-top:-1px} .contato{padding:calc(var(--topo) + 20px) 0 24px}
+#contatos{--campo:var(--tinta);--acende:var(--ouro);--letra:var(--tinta);--fv:calc((var(--w,100vw) - 2*var(--m))/var(--li,3.6))} #contatos .via{height:calc(var(--fv)*.72 + 72px)}
+.semana{border-top:4px solid} .semana div{display:flex;justify-content:space-between;align-items:baseline;margin:0 var(--m);padding:16px 0 12px;color:var(--sobre-tinta)} .semana div+div{border-top:1px solid var(--sobre-tinta)} .semana dd{font:800 40px/.86 Titulo,Impact,sans-serif;letter-spacing:-.015em;white-space:nowrap} .semana .hoje{color:var(--ouro)} .semana .hoje dt{font-weight:600} .semana .hoje dt::before{content:"Hoje, "}
+.fim .nota{color:var(--sobre-tinta);max-width:34em;margin:24px var(--m) 0;text-wrap:pretty} .aviso{margin:16px var(--m) 0;font-weight:600}
+.volta{position:relative;height:calc(100lvh + 105svh);--cy:calc((100svh - var(--bt) + 24px)/2)} .volta .solo{top:52svh} .volta .disco{will-change:transform} .volta .botao{position:absolute;left:var(--m);right:var(--m);bottom:calc(100lvh - 100svh + 24px);transition:opacity var(--padrao) linear,color var(--padrao) var(--curva)} .volta .antes{opacity:0;pointer-events:none}
 
 /* ---------- menu ---------- */
 .menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:var(--ouro);color:var(--tinta);overflow-y:auto}
-.menu[open]{animation:desce .32s var(--curva)} @keyframes desce{from{transform:translateY(-100%)}} .menu::backdrop{background:none}
-.menu .topo{position:sticky;top:0} .menu ul{padding:12px var(--m) 32px} .menu .voz{display:flex;align-items:center;min-height:44px;font-size:min(25vw,14.5svh);line-height:.92} .menu p{padding:0 var(--m) 28px;font-weight:600}
+.menu[open]{display:flex;flex-direction:column;animation:desce var(--marca) var(--curva)} @keyframes desce{from{transform:translateY(-100%)}} .menu::backdrop{background:none}
+.menu .topo{position:sticky;top:0;flex:none} .menu ul{margin-top:auto;padding:12px var(--m) 24px} .grande{display:none} .menu .voz{display:flex;align-items:center;min-height:44px;font-size:min(25vw,14svh);line-height:.98} .menu p{padding:0 var(--m) 28px;font-weight:600}
 
 /* ---------- tela larga ---------- */
 @media (min-aspect-ratio:1/1){
   :root{--m:clamp(24px,2.6vw,52px);--topo:68px;--bt:88px;--vao:clamp(12px,2svh,24px);--corpo:18px;--g:min(13vw,24svh)}
   .topo .marca{--ml:108px}
-  .topo .lado span{display:flex} .topo button,.topo .agendar{padding-inline:var(--m) 22px} .topo .agendar{padding-inline:22px var(--m)} .info{display:none}
-  .abre{--fr:37%} .pano{--cy:56.3svh} .cartaz{--a:60.5svh;--b:0px} .caras{grid-template-columns:repeat(5,1fr);grid-template-rows:60.5svh} .cara,.cara:nth-child(n+4){grid-column:auto;--pw:20vw;--cima:calc(var(--topo) + 1svh)}
+  .topo .lado span{display:flex} .topo button,.topo .agendar{padding-inline:var(--m) 24px} .topo .agendar{padding-inline:24px var(--m)}
+  .abre{--fl:min(9.6vw,15svh);--bh:calc(var(--fl)*.76 + 2*clamp(18px,3.4svh,40px))} .por{padding:4px var(--m) 16px}
+  .vias{grid-template-columns:var(--x2,59%) calc(var(--x1,72%) - var(--x2,59%)) minmax(0,1fr);grid-auto-rows:auto;align-content:stretch} .vias li:nth-child(1){grid-column:1/3} .vias li:nth-child(4){grid-column:2/4} .vias li:nth-child(even){border-left:4px solid} .vias li:nth-child(-n+2){--fv:var(--f1)} .vias li:nth-child(n+3){--fv:var(--f2)} header.lista [data-estado]{visibility:hidden} .via{--pv:clamp(12px,2.2svh,24px)} .via .seta,.local .seta{width:44px;height:36px} .via>span{line-height:36px;min-height:36px;font-size:18px}
+  .folha .vias{height:min(68svh,640px)} .folha .via{height:100%;--fv:inherit}
+  .local{flex-direction:row;align-items:center;justify-content:space-between;gap:32px} .local>span{flex-direction:column;align-items:flex-end;gap:4px;line-height:1.4;font-size:18px}
+  .cartaz{--a:60.5svh;--b:0px} .caras{grid-template-columns:repeat(5,1fr);grid-template-rows:60.5svh} .cara,.cara:nth-child(n+4){grid-column:auto;--pw:20vw;--cima:calc(var(--topo) + 1svh)}
   .cara img{height:calc(max(118svh,20vw/.37)*var(--t))}
   .abre{--ff:min(calc((var(--w,100vw) - 2*var(--m))/var(--lf,8)),19.4svh)} .frase{bottom:24px;font-size:var(--ff)} .frase .so-largo{display:inline} .frase .so-alto{display:none}
-  .copia{display:none} #principal{color:var(--ouro);animation:aparece .5s var(--curva) .75s backwards} .entra #principal{animation-delay:1.15s} #principal:is(:hover,:active){color:var(--claro)}
-  :is(.abre,.casa,.volta) .botao{--bl:max(256px,calc(20vw - var(--m) + 4px));--f:calc(var(--bl)/7)}
-  .abre .botao{left:auto;right:var(--m);bottom:calc(24px + .13*var(--ff));width:var(--bl);height:calc(var(--f)*1.5)}
+  :is(.casa,.volta) .botao{--bl:max(256px,calc(20vw - var(--m) + 4px));--f:calc(var(--bl)/7)}
   .time{padding:calc(var(--topo) + 32px) 0 104px} .time h2{font-size:min(calc((var(--w,100vw) - 2*var(--m))/var(--lt,7.3)),24svh);white-space:nowrap}
   .cartas{overflow:visible;justify-content:space-between;gap:0;padding:52px var(--m) 0;--cw:min(calc((100vw - 2*var(--m) - 4*20px)/5),calc((100svh - var(--topo) - 20svh - 150px)/1.4))} .cartas{justify-content:space-between}
   .verso .botao{min-height:48px} .filete{display:none}
   .passagem svg{width:100%} .passagem.meia{display:block}
-  .cortes{padding-bottom:64px} .palavroes{margin-top:30px}
-  .conta h2{font-size:104px} .conta p{font-size:84px} .quem{margin:24px 0} .quem span{font-size:20px}
-  .precos{padding:calc(var(--topo) + 40px) var(--m) 110px;display:grid;grid-template-columns:5fr 7fr;column-gap:24px} .precos h2{font-size:min(15vw,34svh);position:sticky;top:calc(var(--topo) + 40px);align-self:start} .tabela{margin-top:-6px} .rostos{gap:8px;margin-bottom:16px} .rostos .busto{width:clamp(48px,4.6vw,88px);height:clamp(63px,6vw,115px)} .tabela td{font-size:clamp(96px,10vw,190px)} .mais{grid-column:2} .lista{columns:2;column-gap:32px}
-  .clube{--fc:min(calc((var(--w,100vw) - 2*var(--m))/var(--lcl,7)),42svh);--alto:calc(var(--topo) + 36px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;padding-bottom:88px;background:linear-gradient(90deg,var(--tinta) 50%,var(--ouro) 0)} .clube .solo,.clube h2 br{display:none} .clube h2{grid-column:1/-1;background-image:linear-gradient(90deg,var(--claro) 50%,var(--tinta) 0)} .clube p{color:var(--claro);font-weight:400;font-size:22px;line-height:1.45;max-width:22em;margin:0 var(--m);align-self:end} .planos{margin:min(9svh,96px) var(--m) 0} .planos b{font-size:clamp(44px,4.6vw,88px)} .planos a{min-height:min(13svh,120px);padding:16px 0 12px}
-  .casa{--ch:min(84svh,50vw)} .casa h2{font-size:min(8.2vw,16svh);top:calc(var(--topo) + 20px)} .casa h2 .so-largo{display:inline} .camera{left:auto;width:calc(var(--ch)*1.4557);bottom:0;transform-origin:30% 60%} .casa .botao{right:auto;bottom:calc(100lvh - 100svh + 36px);width:var(--bl);height:calc(var(--f)*1.5)}
-  .grade{grid-template-columns:repeat(4,1fr);gap:24px} .fim .voz{font-size:clamp(34px,3.5vw,64px);margin-bottom:10px} .fim dl{max-width:15em} .volta{--cy:50svh} .volta .botao{left:auto;bottom:calc(100lvh - 100svh + 36px);width:var(--bl);height:calc(var(--f)*1.5)} .ir{text-wrap:balance;max-width:17em}
-  .menu ul{padding-top:14px} .menu .voz{font-size:min(14vw,16svh)}
+  .cortes{padding-bottom:64px} .palavroes{margin-top:32px}
+  .conta h2{font-size:96px} .conta p{font-size:72px} .quem{margin:24px 0} .quem span{font-size:18px}
+  .precos{padding:calc(var(--topo) + 40px) var(--m) 112px;display:grid;grid-template-columns:5fr 7fr;column-gap:24px} .precos h2{font-size:min(15vw,34svh);position:sticky;top:calc(var(--topo) + 40px);align-self:start} .tabela{margin-top:-6px} .rostos{gap:8px;margin-bottom:16px} .rostos .busto{width:clamp(48px,4.6vw,88px);height:clamp(63px,6vw,115px)} .tabela td{font-size:clamp(96px,10vw,190px)} .mais{grid-column:2} .lista{columns:2;column-gap:32px}
+  .clube{--fc:min(calc((var(--w,100vw) - 2*var(--m))/var(--lcl,7)),42svh);--alto:calc(var(--topo) + 36px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;padding-bottom:88px;background:linear-gradient(90deg,var(--tinta) 50%,var(--ouro) 0)} .clube .solo,.clube h2 br{display:none} .clube h2{grid-column:1/-1;background-image:linear-gradient(90deg,var(--claro) 50%,var(--tinta) 0)} .clube p{color:var(--claro);margin:min(9svh,96px) var(--m) 0;border-top:4px solid;padding-top:20px} .clube p b{font-size:32px;line-height:1.25;max-width:17em;margin-bottom:16px} .clube p span{color:var(--sobre-tinta)} .planos{margin:min(9svh,96px) var(--m) 0} .planos b{font-size:clamp(44px,4.6vw,88px)} .planos a{min-height:min(13svh,120px);padding:16px 0 12px} .planos .seta{width:44px;height:36px}
+  .casa{--ch:min(84svh,50vw)} .casa h2{font-size:min(8.2vw,16svh);top:calc(var(--topo) + 20px)} .casa h2 .so-largo{display:inline} .camera{left:auto;width:calc(var(--ch)*1.4557);bottom:0;transform-origin:30% 60%} .casa .botao{right:auto;bottom:calc(100lvh - 100svh + 36px);width:var(--bl);height:calc(var(--f)*1.5)} .casa{--bl:max(256px,calc(20vw - var(--m) + 4px))} .bairro{bottom:calc(100lvh - 100svh + 36px + var(--bl)*.2143 + 12px)}
+  .contato{padding-bottom:40px} #contatos{height:clamp(180px,30svh,400px);grid-template-columns:var(--x1,50%) minmax(0,1fr)} #contatos li{--fv:var(--f1)} #contatos li:nth-child(1){grid-column:1} #contatos .via{height:100%}
+  .semana{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:4px solid} .semana div{flex-direction:column;justify-content:flex-start;gap:12px;margin:0;padding:20px var(--m) 24px} .semana div+div{border-top:0;border-left:4px solid var(--claro)} .semana dd{font-size:clamp(40px,5vw,96px)}
+  .volta{--cy:50svh} .volta .botao{left:auto;bottom:calc(100lvh - 100svh + 36px);width:var(--bl);height:calc(var(--f)*1.5)}
+  .menu{background:linear-gradient(90deg,var(--tinta) 50%,var(--ouro) 0);color:var(--claro);overflow-x:hidden} .menu ul{margin:auto 0;padding-block:16px} .grande{display:block;position:fixed;left:75vw;top:50%;width:0;height:0;color:var(--tinta);pointer-events:none} .grande svg{position:absolute;--mw:80vw;width:var(--mw);height:calc(var(--mw)*.3644);left:calc(var(--mw)/-2);top:calc(var(--mw)*-.1822);transform:rotate(-90deg)} .menu .topo{background:none;color:var(--claro)} .menu .topo::before{display:none} .menu .topo :is(.marca i+i,.agendar){color:var(--tinta)} .menu ul a:active{color:var(--ouro)} @media (hover:hover){.menu ul:hover a{color:var(--sobre-tinta)} .menu ul a:hover{color:var(--ouro)}} .menu .voz{font-size:min(14vw,16svh)}
 }
 /* cartas estreitas (iPad deitado) */
 @media (min-aspect-ratio:1/1) and (max-width:1260px){.verso{padding-top:15%} .verso h3{font-size:calc(var(--cw)*.21)} .verso dl{margin-top:5%;font-size:clamp(14px,1.45vw,18px)} .verso .botao{min-height:44px;margin-top:3%}}
 /* celular deitado */
-@media (min-aspect-ratio:1/1) and (max-height:520px){:root{--topo:56px;--corpo:17px;--bt:60px} .abre{--pano:100svh} :is(.abre,.casa,.volta) .botao{--bl:230px;--f:32px;height:52px;min-height:0} .casa .botao{bottom:22px} .casa{--ch:min(74svh,50vw)} .conta h2{font-size:56px} .conta p{font-size:44px} .pedido{padding-top:8px} .quem{margin:12px 0} .quem .busto{height:24svh} .quem b{font-size:24px;padding-top:4px} .filete{display:block} .cartas{overflow-x:auto;overflow-y:hidden;justify-content:flex-start;gap:16px;padding-top:36px;--cw:clamp(200px,calc((100svh - var(--topo) - 60px)/1.4),240px)} }
-@media (min-width:700px) and (max-aspect-ratio:1/1){:root{--m:36px;--topo:76px;--corpo:20px;--bt:76px;--vao:22px} .abre{--l1:22svh;--l2:32svh} .tabela td{font-size:130px} .botao{--f:72px;min-height:96px} .fim .voz{font-size:72px} .cartas{--cw:min(56vw,calc((100svh - 260px)/1.4));padding-inline:22vw}}
+@media (min-aspect-ratio:1/1) and (max-height:520px){:root{--topo:56px;--corpo:17px;--bt:60px} .abre{--pano:100svh;--fl:13svh;--bh:64px} .por{padding:0 var(--m) 8px} .via{min-height:0;--pv:9px} .via>span{line-height:24px;font-size:17px} .via>span{min-height:26px} .via .seta,.local .seta{width:32px;height:26px} .local>span{flex-direction:row;gap:20px;font-size:17px} .folha .vias{height:78svh} :is(.casa,.volta) .botao{--bl:230px;--f:32px;height:52px;min-height:0} .casa .botao{bottom:24px} .bairro{bottom:84px} .casa{--ch:min(74svh,50vw)} .conta h2{font-size:56px} .conta p{font-size:44px} .pedido{padding-top:8px} .quem{margin:12px 0} .quem .busto{height:24svh} .quem b{font-size:24px;padding-top:4px} .filete{display:block} .cartas{overflow-x:auto;overflow-y:hidden;justify-content:flex-start;gap:16px;padding-top:36px;--cw:clamp(200px,calc((100svh - var(--topo) - 60px)/1.4),240px)} }
+@media (min-width:700px) and (max-aspect-ratio:1/1){:root{--m:36px;--topo:76px;--corpo:20px;--bt:76px;--vao:22px} .abre{--bh:calc(var(--fl)*.76 + 88px)} .via{--pv:20px} .via>span,.local>span{line-height:28px} .agenda{--fv:min(calc((var(--w,100vw) - 2*var(--m))/var(--lv,4)),calc(((var(--pano) - var(--topo) - 44px - var(--bh))/4 - 86px)/.72))} .tabela td{font-size:128px} .botao{--f:72px;min-height:96px} .semana dd{font-size:72px} .bairro{bottom:calc(100lvh - 100svh + 132px)} .via>span{min-height:32px} .folha .via{height:152px;--fv:min(calc((100vw - 2*var(--m))/var(--lv,4)),108px)} .cartas{--cw:min(56vw,calc((100svh - 260px)/1.4));padding-inline:22vw}}
 @media (prefers-reduced-motion:reduce){.volta{height:100lvh} .volta .solo{top:0} *,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -178,15 +203,19 @@ section,footer{position:relative;overflow-x:clip}
 <!-- a marca da casa em vetor, passada a limpo do arquivo original (imagens-fonte/marca-vetor.mjs). É um traço que gira 180° e continua igual -->
 <svg class="menor" aria-hidden="true"><defs><path id="meia" d="M-35.19 0C-35.19 18-45.65 29.64-61.81 29.64S-88.43 18-88.43 0S-77.97-29.64-61.81-29.64S-35.19-18-35.19 0ZM-61.81-29.64H8.44M-12.72-29.64L-30 27.14"/><clipPath id="debaixo"><path d="M-95 0H95V40H-95z"/></clipPath></defs><symbol id="seta" viewBox="0 0 40 32"><path d="M3 16H37M25 4L37 16L25 28" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="marca" viewBox="-92.5 -33.7 185 67.4"><g fill="none" stroke="currentColor" stroke-width="8.05" stroke-linecap="round"><use href="#meia"/><use href="#meia" transform="rotate(180)"/></g></symbol></svg>
 <a class="pular" href="#barbeiros">Pular para os barbeiros</a>
-<header class="topo" id="topo" data-campo="ouro"><div class="lado"><button id="abre" aria-haspopup="dialog">Menu</button><span id="onde">Barbearia Ottoni, Vespasiano</span></div><a class="marca" href="#inicio" aria-label="Barbearia Ottoni, início"><i><svg><use href="#marca"/></svg></i><i><svg><use href="#marca"/></svg></i></a><div class="lado"><span data-estado></span><a class="agendar" data-link="agendar">Agendar</a></div></header>
+<header class="topo lista" id="topo" data-campo="ouro"><div class="lado"><button id="abre" aria-haspopup="dialog">Menu</button><span id="onde">Barbearia Ottoni, Vespasiano</span></div><a class="marca" href="#inicio" aria-label="Barbearia Ottoni, início"><i><svg><use href="#marca"/></svg></i><i><svg><use href="#marca"/></svg></i></a><div class="lado"><span data-estado></span><button class="agendar" data-agendar aria-haspopup="dialog">Agendar</button></div></header>
 
 <main>
-<section class="abre" id="inicio" data-campo="ouro" aria-label="Início">
+<section class="abre" id="inicio" data-campo="ouro" aria-label="Agendar">
   <h1 class="oculto">Barbearia Ottoni. Estilo não é detalhe. É identidade.</h1>
   <div class="pano" id="pano">
-    <div class="disco" id="chegada" aria-hidden="true"><i></i><i></i><svg viewBox="-92.5 -33.7 185 67.4"><use href="#marca" x="-92.5" y="-33.7" width="185" height="67.4" color="#F5F2EA"/><g clip-path="url(#debaixo)"><use href="#marca" x="-92.5" y="-33.7" width="185" height="67.4" color="#0E1418"/></g></svg></div>
+    <div class="agenda" id="agenda">
+      <div class="disco" id="chegada" aria-hidden="true"><i></i><i></i><svg viewBox="-92.5 -33.7 185 67.4"><use href="#marca" x="-92.5" y="-33.7" width="185" height="67.4" color="#F5F2EA"/><g clip-path="url(#debaixo)"><use href="#marca" x="-92.5" y="-33.7" width="185" height="67.4" color="#0E1418"/></g></svg></div>
+      <p class="por"><b id="agende-por">Agende por</b><span data-estado></span></p>
+      <ul class="vias" data-vias aria-labelledby="agende-por"></ul>
+      <a class="local" data-link="rota"><b>Thales Chagas, 472</b><span>Názia, Vespasiano<em>Como chegar<svg class="seta" aria-hidden="true"><use href="#seta"/></svg></em></span></a>
+    </div>
     <div id="tiras" aria-hidden="true"></div>
-    <a class="botao" id="principal" data-link="agendar">Agendar horário<svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a>
   </div>
 </section>
 
@@ -213,7 +242,7 @@ section,footer{position:relative;overflow-x:clip}
 <div class="passagem" aria-hidden="true"><svg data-blocos="tinta ouro"></svg></div>
 <section class="clube" id="clube" data-campo="tinta"><i class="solo" data-campo="ouro"></i>
   <h2>Um valor <br>por mês</h2>
-  <p>É o Clube Ottoni: você assina e não paga a cada visita. Toque num plano, e a recepção passa o valor e as regras no WhatsApp.</p>
+  <p><b>É o Clube Ottoni: você assina e não paga a cada visita.</b> <span>Toque num plano, e a recepção passa o valor e as regras no WhatsApp.</span></p>
   <ul class="planos" id="planos"></ul>
 </section>
 <div class="passagem meia" aria-hidden="true"><svg data-blocos="ouro"></svg></div>
@@ -222,6 +251,7 @@ section,footer{position:relative;overflow-x:clip}
   <div class="palco">
     <h2 class="antes" id="endereco"><span class="oculto">Onde fica: Av. </span>Thales<br>Chagas, <br class="so-largo">472</h2>
     <div class="camera" id="camera"><img src="imagens/casa.webp" width="1412" height="970" alt="Fachada da Ottoni: totem e letreiro pretos, porta de vidro e poste de barbeiro" loading="lazy"></div>
+    <p class="bairro antes" id="bairro">Názia, Vespasiano</p>
     <a class="botao antes" id="chegar" data-link="rota">Como chegar<svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a>
     <svg class="janela" id="janela" aria-hidden="true"></svg>
   </div>
@@ -229,15 +259,12 @@ section,footer{position:relative;overflow-x:clip}
 </main>
 
 <footer class="fim tinta" id="fim" data-campo="tinta">
-  <div class="contato"><div class="grade">
-    <a class="ir" data-link="rota"><span class="voz">Como chegar</span>Av. Thales Chagas, 472, Názia, Vespasiano, Minas Gerais</a>
-    <a class="ir" data-link="whatsapp"><span class="voz">WhatsApp</span><span id="numero"></span></a>
-    <a class="ir" data-link="instagram"><span class="voz">Instagram</span>@barbeariaottoni</a>
-    <div><h2 class="voz">Horário</h2><dl id="semana"></dl><p class="aviso" id="aviso" hidden></p></div>
-  </div>
+  <div class="contato">
+  <ul class="vias" id="contatos" aria-label="Contato"></ul>
+  <h2 class="oculto">Horário</h2><dl class="semana" id="semana"></dl><p class="aviso" id="aviso" hidden></p>
   <p class="nota">Nota 5,0 na BestBarbers, onde você agenda. Foto da fachada: página da Ottoni na BestBarbers.</p>
   </div>
-  <div class="volta" id="volta"><i class="solo" data-campo="ouro"></i><div class="palco"><div class="disco" id="disco" aria-hidden="true"><i></i><i></i><svg viewBox="-92.5 -33.7 185 67.4"><use href="#marca" x="-92.5" y="-33.7" width="185" height="67.4" color="#F5F2EA"/><g clip-path="url(#debaixo)"><use href="#marca" x="-92.5" y="-33.7" width="185" height="67.4" color="#0E1418"/></g></svg></div><a class="botao antes" id="ultimo" data-link="agendar">Agendar horário<svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a></div></div>
+  <div class="volta" id="volta"><i class="solo" data-campo="ouro"></i><div class="palco"><div class="disco" id="disco" aria-hidden="true"><i></i><i></i><svg viewBox="-92.5 -33.7 185 67.4"><use href="#marca" x="-92.5" y="-33.7" width="185" height="67.4" color="#F5F2EA"/><g clip-path="url(#debaixo)"><use href="#marca" x="-92.5" y="-33.7" width="185" height="67.4" color="#0E1418"/></g></svg></div><button class="botao antes" id="ultimo" data-agendar aria-haspopup="dialog">Agendar horário<svg class="seta" aria-hidden="true"><use href="#seta"/></svg></button></div></div>
 </footer>
 
 <div class="menor" aria-hidden="true"><span class="voz regua" id="regua"></span><i id="vao"></i></div>
@@ -249,7 +276,12 @@ section,footer{position:relative;overflow-x:clip}
   <a class="botao" id="pedir" target="_blank" rel="noopener">Pedir no WhatsApp<svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a>
 </dialog>
 
-<dialog class="menu" id="menu" aria-label="Menu"><div class="topo" data-campo="ouro"><button id="fechar">Fechar</button><span class="marca" role="img" aria-label="Ottoni"><i><svg><use href="#marca"/></svg></i></span><a class="agendar" data-link="agendar">Agendar</a></div>
+<dialog class="pedido folha" id="folha" aria-labelledby="folha-por">
+  <div class="linha"><p id="folha-por">Agende por</p><button id="folha-fechar">Fechar</button></div>
+  <ul class="vias" data-vias aria-labelledby="folha-por"></ul>
+</dialog>
+
+<dialog class="menu" id="menu" aria-label="Menu"><i class="grande" aria-hidden="true"><svg><use href="#marca"/></svg></i><div class="topo" data-campo="ouro"><button id="fechar">Fechar</button><span class="marca" role="img" aria-label="Ottoni"><i><svg><use href="#marca"/></svg></i><i><svg><use href="#marca"/></svg></i></span><button class="agendar" data-agendar aria-haspopup="dialog">Agendar</button></div>
   <ul><li><a class="voz" href="#barbeiros">Barbeiros</a></li><li><a class="voz" href="#cortes">Cortes</a></li><li><a class="voz" href="#precos">Preços</a></li><li><a class="voz" href="#clube">Clube</a></li><li><a class="voz" href="#casa">Onde fica</a></li></ul>
   <p data-estado></p>
 </dialog>
@@ -262,8 +294,13 @@ section,footer{position:relative;overflow-x:clip}
     agendar: "https://agendamentos.bestbarbers.app/barbershop/ottoni",
     whatsapp: "https://wa.me/" + WHATS,
     instagram: "https://www.instagram.com/barbeariaottoni/",
-    rota: "https://www.google.com/maps/dir/?api=1&destination=Av.+Thales+Chagas,+472,+Vespasiano+-+MG,+33200-000"
+    google: "https://www.google.com/maps/search/?api=1&query=Barbearia+Ottoni&query_place_id=ChIJkXmmsZmHpgARD45dNX_N-Eg",
+    iphone: "https://apps.apple.com/br/app/barbearia-ottoni/id6504045889",
+    android: "https://play.google.com/store/apps/details?id=barbeariaottoni.bestbarbers.app",
+    rota: "https://www.google.com/maps/dir/?api=1&destination=Barbearia+Ottoni,+Av.+Thales+Chagas,+472,+Vespasiano+-+MG&destination_place_id=ChIJkXmmsZmHpgARD45dNX_N-Eg"
   };
+  // por onde agendar, na ordem que o Igor falou: o nome, o que acontece ao tocar e o endereço
+  const VIAS = [["WhatsApp","Fale com a recepção","whatsapp"], ["Site","Escolha o dia e a hora","agendar"], ["Aplicativo","","loja"], ["Google","Telefone, fotos e avaliações","google"]];
   // horário por dia da semana (0 = domingo), como na página de agendamento
   const HORARIO = [null, ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["08:00","17:00"]];
   // dias em que a casa fecha fora do normal, no formato "2027-02-09"
@@ -324,15 +361,19 @@ section,footer{position:relative;overflow-x:clip}
 
 
   // ---------- conteúdo ----------
-  const NOMES = ["Corte", "Barba", "Barboterapia"], rosto = (b, i) => `style="--c:${b.c};--t:${b.t};--i:${i}"`, foto = b => `<img src="imagens/${b.id}.webp" alt="" draggable="false">`;
+  const seta = '<svg class="seta" aria-hidden="true"><use href="#seta"/></svg>', NOMES = ["Corte", "Barba", "Barboterapia"], rosto = (b, i) => `style="--c:${b.c};--t:${b.t};--i:${i}"`, foto = b => `<img src="imagens/${b.id}.webp" alt="" draggable="false">`;
   const busto = b => `<i class="busto" style="--c:${b.c};--t:${b.t}">${foto(b)}</i>`;
   const fora = (h, m) => `<a ${m} target="_blank" rel="noopener" href="${h}">`;
   $("cartas").innerHTML = BARBEIROS.map((b, i) => `<li class="carta" id="carta-${b.id}" ${rosto(b, i)}><div class="gira"><button class="frente" aria-label="${b.nome}: ver preços"><i class="escudo"></i><i class="foto">${foto(b)}</i><b>${b.nome}</b></button>
     <div class="verso" inert><h3>${b.nome}</h3><dl>${NOMES.map((n, k) => `<div><dt>${n}</dt><dd><small>R$</small>${FAIXAS[b.faixa][1][k]}</dd></div>`).join("")}</dl>${fora(zap("Oi! Quero agendar com o " + b.nome + "."), 'class="botao"')}Pedir no WhatsApp<svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a></div></div></li>`).join("");
   $("tabela").innerHTML = `<caption class="oculto">Corte, barba e barboterapia, por barbeiro</caption><thead><tr>${FAIXAS.map((f, i) => `<th scope="col"><span class="rostos" aria-hidden="true">${BARBEIROS.filter(b => b.faixa === i).map(busto).join("")}</span>${BARBEIROS.filter(b => b.faixa === i).map(b => b.nome).join(", ").replace(/, (\w+)$/, " e\u00a0$1")}</th>`).join("")}</tr></thead>${NOMES.map((n, k) => `<tbody><tr><th colspan="3" scope="rowgroup">${n}</th></tr><tr>${FAIXAS.map(f => `<td><small>R$</small>${f[1][k]}</td>`).join("")}</tr></tbody>`).join("")}`;
-  $("numero").textContent = WHATS.replace(/^55(\d\d)(\d{5})/, "$1 $2-");
+  $("contatos").innerHTML = [["WhatsApp", WHATS.replace(/^55(\d\d)(\d{5})/, "$1 $2-"), "whatsapp"], ["Instagram", "@barbeariaottoni", "instagram"]].map(([n, d, l]) => `<li>${fora(LINKS[l], 'class="via"')}<b>${n}</b><span>${d}${seta}</span></a></li>`).join("");
   $("lista").innerHTML = SERVICOS.flatMap(s => s[1]).map(([n, v]) => `<li><span>${n}</span><b><small>R$</small>${v}</b></li>`).join("");
-  $("planos").innerHTML = PLANOS.map(([n, d]) => `<li>${fora(zap("Oi! Quero saber do plano " + n + " do Clube Ottoni."), "")}<b>${n}</b><em>Perguntar</em><span>${d || ""}</span></a></li>`).join("");
+  $("planos").innerHTML = PLANOS.map(([n, d]) => `<li>${fora(zap("Oi! Quero saber do plano " + n + " do Clube Ottoni."), "")}<b>${n}</b>${seta}<span>${d || ""}</span><i class="oculto">, perguntar no WhatsApp</i></a></li>`).join("");
+  // por onde agendar: na abertura e na folha do Agendar. O aplicativo vai para a loja do aparelho; no computador, mostra as duas
+  const ap = navigator.userAgent, loja = /Android/i.test(ap) ? "android" : /iPhone|iPad|iPod/.test(ap) || /Macintosh/.test(ap) && navigator.maxTouchPoints > 1 ? "iphone" : "";
+  todos("[data-vias]").forEach(u => u.innerHTML = VIAS.map(([n, d, l], i) => { const cab = `class="via" style="--i:${i}"`, app = l === "loja", h = l === "whatsapp" ? zap("Oi! Quero agendar um horário.") : LINKS[app ? loja : l];
+    return `<li>${app && !loja ? `<div ${cab}><b>${n}</b><span>${fora(LINKS.iphone, 'aria-label="Aplicativo para iPhone"')}iPhone</a>${fora(LINKS.android, 'aria-label="Aplicativo para Android"')}Android</a></span></div>` : `${fora(h, cab)}<b>${n}</b><span>${app ? (loja === "iphone" ? "Baixe na App Store" : "Baixe no Google Play") : d}${seta}</span></a>`}</li>`; }).join(""));
   // blocos: 14 quadrados de largura (7 no celular), duas fileiras
   const BLOCOS = ["#.##...#..##.#", "###.##.####.##"];
   todos("[data-blocos]").forEach(s => { s.setAttribute("viewBox", "0 0 14 2"); s.innerHTML = [0, 7].map((de, k) => `<path fill="var(--${s.dataset.blocos.split(" ").at(-k)})" d="${BLOCOS.flatMap((l, y) => [...l].map((c, x) => c === "#" && x >= de && x < de + 7 ? `M${x} ${y}h1v1h-1z` : "")).join("")}"/>`).join(""); });
@@ -341,9 +382,9 @@ section,footer{position:relative;overflow-x:clip}
   const ORDEM = { 5: [4, 1, 3, 0, 2], 3: [2, 0, 1] }; let tiras = [];
   const encaixar = () => { const l = document.documentElement.clientWidth, q = devicePixelRatio || 1, x = k => Math.round(l * k / tiras.length * q) / q;   // a emenda cai num pixel inteiro da tela
     tiras.forEach((t, i) => { t.style.left = x(i) + "px"; t.style.width = x(i + 1) - x(i) + 1 + "px"; t.firstElementChild.style.left = -x(i) + "px"; }); };
-  const cortar = () => { const n = largo() ? 5 : 3; if (tiras.length === n) return encaixar(); if (tiras.length) raiz.setProperty("--espera", "0s");
-    const cartaz = `<div class="caras">${BARBEIROS.map((b, i) => `<div class="cara" ${rosto(b, i)}>${foto(b)}</div>`).join("")}</div><p class="voz frase"><span>Estilo não<b class="so-largo"> é detalhe.</b></span><span class="so-alto">é detalhe.</span><span>É identidade.</span></p><span class="botao copia">Agendar horário<svg class="seta" aria-hidden="true"><use href="#seta"/></svg></span><p class="info"><span>Vespasiano, MG</span><span data-estado></span></p>`;
-    $("tiras").innerHTML = ORDEM[n].map((o, i) => `<div class="tira" style="--o:${o};left:${100 / n * i}%;width:calc(${100 / n}% + 1px)"><div class="cartaz" style="--i:${i};left:calc(var(--w,100vw)*${-i / n})">${cartaz}</div></div>`).join(""); tiras = todos(".tira"); encaixar(); relogio(); };
+  const cortar = () => { const n = largo() ? 5 : 3; if (tiras.length === n) return encaixar(); 
+    const cartaz = `<div class="caras">${BARBEIROS.map((b, i) => `<div class="cara" ${rosto(b, i)}>${foto(b)}</div>`).join("")}</div><p class="voz frase"><span>Estilo não<b class="so-largo"> é detalhe.</b></span><span class="so-alto">é detalhe.</span><span>É identidade.</span></p>`;
+    $("tiras").innerHTML = ORDEM[n].map((o, i) => `<div class="tira" style="--o:${o};left:${100 / n * i}%;width:calc(${100 / n}% + 1px)"><div class="cartaz" style="--i:${i};left:calc(var(--w,100vw)*${-i / n})">${cartaz}</div></div>`).join(""); tiras = todos(".tira"); encaixar(); };
 
   // ---------- o pedido ----------
   let corte = 0, quem = -1;
@@ -366,21 +407,23 @@ section,footer{position:relative;overflow-x:clip}
 
   // ---------- rolagem: a página responde e para. Em repouso nada roda ----------
   let mira = 0, mx = 0, H = 1, topoCasa = 0, topoCortes = 0, topoVolta = 0, cheia = 1, posLinha = [], cresce = 6, vis = 0, antes = 0, rodando = false;
-  const desenhar = () => { pintarTopo(); if (vis < H && largo()) tiras.forEach((t, i) => { const f = t.querySelectorAll(".cara img")[i]; if (f) f.style.translate = `${(mx * [16, 10, 18, 12, 15][i]).toFixed(2)}px 0`; });
+  const desenhar = () => { pintarTopo(); if (estado === 1 && largo()) tiras.forEach((t, i) => { const f = t.querySelectorAll(".cara img")[i]; if (f) f.style.translate = `${(mx * [16, 10, 18, 12, 15][i]).toFixed(2)}px 0`; });
     const qc = (vis - topoCortes) / H; if (qc > -1.15 && qc < .3 && !calmo.matches) linhas.forEach((l, i) => { const a = -1 + posLinha[i] / H, p = corre(a, Math.min(-.04, a + .7), qc); l.style.transform = p === 1 ? "" : `translate3d(${((1 - p) * (i % 2 ? 16 : -16)).toFixed(2)}vw,0,0)`; });
-    const q = (vis - topoCasa) / H; if (q > -1.1 && q < 2.2) { const j = corre(0, .52, q), jan = $("janela"); [$("endereco"), $("chegar")].forEach(e => e.classList.toggle("antes", j < .93)); jan.style.visibility = j === 1 ? "hidden" : ""; if (j < 1) jan.style.transform = `scale(${(1 + (cresce - 1) * Math.pow(j, 2.6)).toFixed(4)})`; $("camera").style.transform = `scale(${(1 + .18 * (calmo.matches ? 0 : 1 - corre(0, .56, q))).toFixed(4)})`; }
-    const v = (vis - topoVolta) / H; if (v > -1.1) { const g = calmo.matches ? 1 : corre(.08, .96, v), z = 1 + (cheia - 1) * Math.sin(Math.PI * g); $("disco").style.transform = `rotate(${(180 * g).toFixed(2)}deg) scale(${(z / Math.max(1, cheia)).toFixed(4)})`; $("topo").classList.toggle("some", g > .004 && g < .985); $("ultimo").classList.toggle("antes", g < .97); } };
+    const q = (vis - topoCasa) / H; if (q > -1.1 && q < 2.2) { const j = corre(0, .52, q), jan = $("janela"); [$("endereco"), $("bairro"), $("chegar")].forEach(e => e.classList.toggle("antes", j < .93)); jan.style.visibility = j === 1 ? "hidden" : ""; if (j < 1) jan.style.transform = `scale(${(1 + (cresce - 1) * Math.pow(j, 2.6)).toFixed(4)})`; $("camera").style.transform = `scale(${(1 + .18 * (calmo.matches ? 0 : 1 - corre(0, .56, q))).toFixed(4)})`; }
+    const v = (vis - topoVolta) / H; if (v > -1.1) { const g = calmo.matches ? 1 : corre(.08, .96, v), z = 1 + (cheia - 1) * Math.sin(Math.PI * g); $("disco").style.transform = `rotate(${(180 * g).toFixed(2)}deg) scale(${(z / Math.max(1, cheia)).toFixed(4)})`; $("topo").classList.toggle("some", g > .004 && g < .985); $("ultimo").classList.toggle("antes", g < .97); } else $("topo").classList.remove("some"); };
   const quadro = t => { const dt = Math.min(50, t - antes || 16); antes = t; vis = calmo.matches || Math.abs(scrollY - vis) > H * 2 ? scrollY : vis + (scrollY - vis) * (1 - Math.exp(-dt / 70)); mx += (mira - mx) * (1 - Math.exp(-dt / 110)); const para = Math.abs(scrollY - vis) < .3 && Math.abs(mira - mx) < .004; if (para) { vis = scrollY; mx = mira; } desenhar(); rodando = !para; if (rodando) requestAnimationFrame(quadro); };
-  // a abertura não para no meio: passou do ponto, as tiras sobem até o fim; voltou, elas descem
-  let pista = 1, subiu = false; const abertura = $("inicio"), erguida = () => abertura.classList.contains("ergue");
-  const erguer = () => { const sim = scrollY > pista * .46; if (sim === erguida()) return; abertura.classList.toggle("ergue", sim); pintarTopo(); if (sim && !subiu) { subiu = true; cartas.forEach((c, i) => setTimeout(() => c.classList.remove("espera"), 180 + i * 90)); } };
-  $("principal").addEventListener("focus", () => erguida() && scrollTo(0, 0)); $("barbeiros").addEventListener("focusin", () => erguida() || scrollTo(0, pista));
+  // a abertura tem três tempos e nunca para no meio: 0 = por onde agendar, 1 = os cinco sobem, 2 = os cinco saem e ficam as cartas. Ninguém pula o 1
+  let pista = 1, subiu = false, estado = 0, vez = 0; const abertura = $("inicio"), alvo = () => scrollY > pista * .82 ? 2 : scrollY > pista * .13 ? 1 : 0;
+  const por = n => { estado = n; abertura.classList.toggle("monta", n > 0); abertura.classList.toggle("ergue", n > 1); pintarTopo(); acorda(); if (n > 1 && !subiu) { subiu = true; cartas.forEach((c, i) => setTimeout(() => c.classList.remove("espera"), 180 + i * 90)); } };
+  const saltar = () => { clearTimeout(vez); vez = 0; if (estado === alvo()) return; abertura.classList.add("ja"); por(alvo()); abertura.offsetHeight; requestAnimationFrame(() => abertura.classList.remove("ja")); };
+  const erguer = () => { if (calmo.matches || scrollY > pista + H * .9) return saltar(); if (vez || estado === alvo()) return; por(estado + Math.sign(alvo() - estado)); vez = setTimeout(() => { vez = 0; erguer(); }, 780); };
+  $("agenda").addEventListener("focusin", () => alvo() && scrollTo(0, 0)); $("barbeiros").addEventListener("focusin", () => alvo() === 2 || scrollTo(0, pista));
   const acorda = () => { if (!rodando) { rodando = true; antes = performance.now(); requestAnimationFrame(quadro); } };
   addEventListener("scroll", () => { erguer(); acorda(); }, { passive: true });
-  if (matchMedia("(hover:hover)").matches && !calmo.matches) addEventListener("pointermove", e => { if (scrollY > H || e.pointerType !== "mouse") return; mira = e.clientX / innerWidth * 2 - 1; acorda(); }, { passive: true });
+  if (matchMedia("(hover:hover)").matches && !calmo.matches) addEventListener("pointermove", e => { if (estado !== 1 || e.pointerType !== "mouse") return; mira = e.clientX / innerWidth * 2 - 1; acorda(); }, { passive: true });
 
   // o topo tem a cor da parte que passa embaixo dele
-  const CASA = "Barbearia Ottoni, Vespasiano", PARTES = { barbeiros: "Barbeiros", cortes: "Cortes", precos: "Preços", clube: "Clube", fachada: "Onde fica", fim: "Contato" }; let campos = [], altoTopo = 0, parte = "", giro = 0; const TEMA = { ouro: "#EDB32A", tinta: "#0E1418", claro: "#F5F2EA", meio: "#0E1418" }, tema = document.querySelector("meta[name=theme-color]"); const pintarTopo = () => { let c = erguida() ? "claro" : "ouro", n = erguida() ? "Barbeiros" : CASA; for (const [y, v, nome] of campos) if (y && y <= scrollY + altoTopo) { c = v; n = nome || n; } if (n !== parte) { const primeira = !parte; parte = n; if (primeira) $("onde").textContent = n; else { $("onde").classList.add("troca"); setTimeout(() => { $("onde").textContent = parte; $("onde").classList.remove("troca"); }, 160); if (!calmo.matches) document.querySelector("header .marca").style.setProperty("--giro", (giro += 180) + "deg"); } } if ($("topo").dataset.campo === c && tema.content === TEMA[c]) return; $("topo").dataset.campo = c; tema.content = TEMA[c]; };
+  const CASA = "Barbearia Ottoni, Vespasiano", PARTES = { barbeiros: "Barbeiros", cortes: "Cortes", precos: "Preços", clube: "Clube", fachada: "Onde fica", fim: "Contato" }; let campos = [], altoTopo = 0, parte = "", giro = 0; const TEMA = { ouro: "#EDB32A", tinta: "#0E1418", claro: "#F5F2EA", meio: "#0E1418" }, tema = document.querySelector("meta[name=theme-color]"); const pintarTopo = () => { let c = estado > 1 ? "claro" : "ouro", n = estado ? "Barbeiros" : CASA; $("topo").classList.toggle("lista", !estado); if (estado > 1) for (const [y, v, nome] of campos) if (y && y <= scrollY + altoTopo) { c = v; n = nome || n; } if (n !== parte) { const primeira = !parte; parte = n; if (primeira) $("onde").textContent = n; else { $("onde").classList.add("troca"); setTimeout(() => { $("onde").textContent = parte; $("onde").classList.remove("troca"); }, 120); if (!calmo.matches) document.querySelector("header .marca").style.setProperty("--giro", (giro += 180) + "deg"); } } if ($("topo").dataset.campo === c && tema.content === TEMA[c]) return; $("topo").dataset.campo = c; tema.content = TEMA[c]; };
   const olhar = () => { altoTopo = $("topo").offsetHeight / 2; campos = todos("section[data-campo],footer[data-campo],.solo").filter(e => e.getClientRects().length).map(e => [e.getBoundingClientRect().top + scrollY, e.id === "clube" && largo() ? "meio" : e.dataset.campo, PARTES[e.id || e.parentElement.id]]).sort((a, b) => a[0] - b[0]); pintarTopo(); };
 
   // medida ótica: a letra encosta na margem, não a caixa dela. l = largura da tinta, e/d = sobra de cada lado, em "em"
@@ -399,11 +442,18 @@ section,footer{position:relative;overflow-x:clip}
     u.style.setProperty("--vao", (vaoPx + entre(0, largo() ? 26 : 10, melhor.sobra)).toFixed(1) + "px");
     u.innerHTML = melhor.m.map(x => `<li style="--l:${x.l.toFixed(4)};--e:${x.e.toFixed(4)};--d:${x.d.toFixed(4)}">${x.i.map(i => `<button data-corte="${i}" aria-haspopup="dialog">${CORTES[i][0]}.</button>`).join("")}</li>`).join(""); linhas = [...u.children]; };
 
+  // no computador, "WhatsApp Site" e "Aplicativo Google" enchem a largura; se não couber na altura, encolhem juntas
+  const comporVias = u => { if (!largo()) return; const c = getComputedStyle(u.querySelector(".via")), m = parseFloat(c.paddingLeft), pv = parseFloat(c.paddingTop), w = document.documentElement.clientWidth, l = todos(".via>b", u).map(b => otica(b.textContent).l), linha = u.querySelector(".via>span").offsetHeight;
+    const f = l.flatMap((x, i) => i % 2 ? [] : (w - 4 * m - 4) / (x + l[i + 1])), alto = parseFloat(getComputedStyle(u).height), k = Math.min(1, (alto - f.length * (2 * pv + linha + 4 + 14)) / (f.reduce((s, x) => s + x) * .74));
+    // a divisa cai onde a palavra termina, mas nenhuma casa fica menor que a própria legenda
+    const cabe = i => { const s = u.querySelectorAll(".via>span")[i], g = document.createRange(); g.selectNodeContents(s); return [...s.childNodes].reduce((t, n) => { g.selectNode(n); return t + g.getBoundingClientRect().width; }, 0) + 24 + 2 * m; };
+    f.forEach((v, i) => { const [e, d] = l.slice(2 * i, 2 * i + 2), x = Math.min(w - cabe(2 * i + 1), e / (e + d) * (w - 4 * m - 4) + 2 * m); u.style.setProperty("--f" + (i + 1), Math.min(v * k, (x - 2 * m) / e, (w - x - 2 * m - 4) / d).toFixed(2) + "px"); u.style.setProperty("--x" + (i + 1), x.toFixed(1) + "px"); }); };
+
   // ---------- medidas ----------
   const BORDA = [0,14,16,11,30,3,50,0,70,3,84,11,100,14,100,118,92,126,62,133,50,140,38,133,8,126,0,118];
-  const medir = () => { cortar(); H = innerHeight; pista = abertura.offsetHeight - $("pano").offsetHeight; erguer(); topoCasa = $("fachada").offsetTop; topoCortes = $("cortes").offsetTop; topoVolta = $("volta").getBoundingClientRect().top + scrollY; cheia = entre(.88, 2.3, H * 1.12 / Math.min(innerWidth * .88, H * 1.2)); $("disco").style.setProperty("--z", Math.max(1, cheia).toFixed(3)); posLinha = linhas.map(l => l.offsetTop); raiz.setProperty("--w", document.documentElement.clientWidth + "px"); const L = largo(), J = $("janela"), w = J.clientWidth, h = J.clientHeight, T0 = $("topo").offsetHeight, s = L ? (h - T0) * .53 : Math.min(w * .84, h * .52), cam = $("camera"), x = L ? cam.offsetLeft + cam.offsetWidth * .335 : w * .5, y = L ? T0 + (h - T0) * .465 : h * .5, p = BORDA.map((v, i) => (i % 2 ? y + (v - 70) * s / 100 : x + (v - 50) * s / 100).toFixed(1)).join(" ");
+  const medir = () => { cortar(); todos(".vias").forEach(comporVias); H = innerHeight; pista = abertura.offsetHeight - $("pano").offsetHeight; erguer(); topoCasa = $("fachada").offsetTop; topoCortes = $("cortes").offsetTop; topoVolta = $("volta").getBoundingClientRect().top + scrollY; cheia = entre(.88, 2.3, H * 1.12 / Math.min(innerWidth * .88, H * 1.2)); $("disco").style.setProperty("--z", Math.max(1, cheia).toFixed(3)); posLinha = linhas.map(l => l.offsetTop); raiz.setProperty("--w", document.documentElement.clientWidth + "px"); const L = largo(), J = $("janela"), w = J.clientWidth, h = J.clientHeight, T0 = $("topo").offsetHeight, s = L ? (h - T0) * .53 : Math.min(w * .84, h * .52), cam = $("camera"), x = L ? cam.offsetLeft + cam.offsetWidth * .335 : w * .5, y = L ? T0 + (h - T0) * .465 : h * .5, p = BORDA.map((v, i) => (i % 2 ? y + (v - 70) * s / 100 : x + (v - 50) * s / 100).toFixed(1)).join(" ");
     J.style.transformOrigin = `${x}px ${y}px`; J.innerHTML = `<path fill="var(--ouro)" fill-rule="evenodd" d="M0 0H${w}V${h}H0ZM${p}Z"/>`; cresce = 1.08 * Math.max(x, w - x, y, h - y) / (s * .5);
-    [["--lf", L ? "Estilo não é detalhe." : "É identidade."], ["--lcl", "Um valor por mês"], ["--lt", "Escolha o barbeiro"], ["--lc", "Um valor"]].forEach(([v, t]) => raiz.setProperty(v, otica(t).l.toFixed(4))); todos(".frase,h2:not(.oculto),.menu .voz").forEach(e => e.style[e.closest(".clube") ? "textIndent" : "marginLeft"] = (-sobra(e.innerText.trim().toUpperCase()[0] || "E")[0]).toFixed(4) + "em"); olhar(); acorda(); };
+    [["--lv", "Aplicativo"], ["--ll", "Thales Chagas, 472"], ["--lf", L ? "Estilo não é detalhe." : "É identidade."], ["--lcl", "Um valor por mês"], ["--lt", "Escolha o barbeiro"], ["--lc", "Um valor"], ["--li", "Instagram"]].forEach(([v, t]) => raiz.setProperty(v, otica(t).l.toFixed(4))); todos(".via>b,.local b,.frase,h2:not(.oculto),.menu .voz").forEach(e => e.style[e.closest(".clube") ? "textIndent" : "marginLeft"] = (-sobra(e.textContent.trim().toUpperCase()[0] || "E")[0]).toFixed(4) + "em"); olhar(); acorda(); };
 
   // pelo teclado, chegar ao botão abre o escudo
   $("chegar").addEventListener("focus", () => setTimeout(() => $("chegar").classList.contains("antes") && $("casa").scrollIntoView({ behavior: "instant" })));
@@ -412,14 +462,16 @@ section,footer{position:relative;overflow-x:clip}
 
   // ---------- menu e endereços ----------
   const menu = $("menu"); $("abre").addEventListener("click", () => { menu.showModal(); history.pushState({ menu: 1 }, ""); }); $("fechar").addEventListener("click", () => history.back());
-  [menu, $("pedido")].forEach(d => d.addEventListener("cancel", e => { e.preventDefault(); history.back(); })); addEventListener("popstate", () => [menu, $("pedido")].forEach(d => d.open && d.close()));
+  const folha = $("folha"), janelas = [menu, $("pedido"), folha]; todos("[data-agendar]").forEach(b => b.addEventListener("click", () => { if (menu.open) menu.close(); else history.pushState({ folha: 1 }, ""); folha.showModal(); comporVias(folha.querySelector(".vias")); }));
+  folha.addEventListener("click", e => { if (e.target === folha && e.clientY < folha.getBoundingClientRect().top || e.target.id === "folha-fechar") history.back(); });
+  janelas.forEach(d => d.addEventListener("cancel", e => { e.preventDefault(); history.back(); })); addEventListener("popstate", () => janelas.forEach(d => d.open && d.close()));
   const ANTIGOS = { servicos: "precos", planos: "clube", igor: "barbeiros", kevim: "barbeiros", luiz: "barbeiros", italo: "barbeiros", anderson: "barbeiros" };
-  const ir = a => { const e = $(ANTIGOS[a] || a); if (!e || a === "inicio") return; e.scrollIntoView({ behavior: "instant" }); if (BARBEIROS.some(b => b.id === a)) { const c = $("carta-" + a), l = $("cartas"); l.scrollTo({ left: c.offsetLeft - (l.clientWidth - c.offsetWidth) / 2, behavior: "instant" }); } };
+  const ir = a => { const e = $(ANTIGOS[a] || a); if (!e || a === "inicio") return; e.scrollIntoView({ behavior: "instant" }); saltar(); if (BARBEIROS.some(b => b.id === a)) { const c = $("carta-" + a), l = $("cartas"); l.scrollTo({ left: c.offsetLeft - (l.clientWidth - c.offsetWidth) / 2, behavior: "instant" }); } };
   menu.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); menu.close(); history.replaceState(null, "", a.hash); ir(a.hash.slice(1)); });
   const rota = () => ir(decodeURIComponent(location.hash.slice(1)).split("/")[0]); addEventListener("hashchange", rota);
 
   let feito = ""; const arrumar = () => { const agora = document.documentElement.clientWidth + "x" + $("pano").offsetHeight; if (feito !== agora) { feito = agora; raiz.setProperty("--w", document.documentElement.clientWidth + "px"); comporCortes(); } medir(); }; arrumar(); addEventListener("resize", arrumar); new ResizeObserver(medir).observe(document.querySelector("main")); setTimeout(() => $("chegada").remove(), 1900);   // só o disco sai: mexer nas tiras depois da chegada reabre um fio na emenda
-  Promise.all(["800 1em Titulo", "400 1em Texto", "600 1em Texto"].map(l => document.fonts.load(l))).catch(() => {}).then(() => { comporCortes(); medir(); rota(); vis = scrollY; desenhar(); });
+  Promise.all(["800 1em Titulo", "400 1em Texto", "600 1em Texto"].map(l => document.fonts.load(l))).catch(() => {}).then(() => { comporCortes(); medir(); rota(); saltar(); vis = scrollY; desenhar(); });
 }
 </script>
 </body>

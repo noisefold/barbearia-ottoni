@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Barbearia Ottoni, em Vespasiano</title>
-<meta name="description" content="Corte, barba e barboterapia em Vespasiano, MG. Veja os barbeiros, os cortes e os preços, e agende seu horário.">
+<meta name="description" content="Agende na Barbearia Ottoni, em Vespasiano, MG: por WhatsApp, site, aplicativo ou Google. Veja os barbeiros, os cortes e os preços.">
 <meta name="theme-color" content="#F5E6C1">
 <meta property="og:title" content="Barbearia Ottoni">
 <meta property="og:description" content="Estilo não é detalhe. É identidade.">
@@ -23,7 +23,7 @@
 /* Dois campos: palha e tinta. O ouro só marca o time e a escolha: cartas, quadra e o pedido. */
 :root{
   --palha:#F5E6C1; --tinta:#0E1418; --palha-2:#BDB08C; --tinta-2:#4C4A3C; --ouro:#DDB25A; --palha-3:#7E6118; --linha:#E3C687;
-  --m:18px; --barra:64px; --curva:cubic-bezier(.2,0,0,1);
+  --m:20px; --barra:64px; --curva:cubic-bezier(.2,0,0,1); --rapido:.12s; --padrao:.2s; --marca:.4s;
   --t:calc((100vw - 2*var(--m))/3.82);        /* título: "É identidade." ocupa a largura */
   --p1:17px; --p2:23px; --p3:30px; --p4:40px; --p5:54px; --p6:72px;   /* razão 1,333 */
   --pe:calc(var(--barra) + env(safe-area-inset-bottom,0px)); --sobra:calc(100lvh - 100svh);   /* sobra = o que a barra do navegador devolve ao encolher */
@@ -40,8 +40,23 @@ h1,h2,h3,.voz{font:800 var(--t)/.8 Titulo,Impact,sans-serif;letter-spacing:-.02e
 .fala{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em;text-decoration-skip-ink:none;min-height:44px;display:inline-flex;align-items:center}
 .grito{font:800 var(--p3)/1 Titulo,Impact,sans-serif;letter-spacing:-.01em;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.18em;white-space:nowrap;text-decoration-skip-ink:none;min-height:44px;display:inline-flex;align-items:center}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.pular{position:fixed;left:0;top:0;z-index:30;padding:14px var(--m);transform:translateY(-110%)} .pular:focus{transform:none}
+.pular{position:fixed;left:0;top:0;z-index:30;padding:16px var(--m);transform:translateY(-110%)} .pular:focus{transform:none}
 section{position:relative;overflow-x:clip}
+
+/* ---------- agendar vem primeiro (pedido do Igor): por onde, e onde fica. A célula inteira é o alvo e troca de campo ao toque ---------- */
+.agenda{height:calc(100svh - var(--pe));min-height:416px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;--lc2:calc((100vw - 2*var(--m))/5.75)}
+.cabeca{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:12px var(--m);line-height:1.2} .cabeca img{width:80px;height:auto;grid-row:1/3} .cabeca b{font-weight:600;align-self:end} .cabeca p{align-self:start}
+.vias{display:grid;grid-auto-rows:minmax(0,1fr);background:var(--campo);color:var(--letra);--campo:var(--palha);--letra:var(--tinta)} .vias li{border-top:4px solid;min-height:0}
+.via{position:relative;overflow:hidden;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:var(--pv,8px) var(--m);white-space:nowrap;transition:color var(--padrao) var(--curva);--fv:min(calc((100vw - 2*var(--m))/3.1),calc((var(--alto,112px) - 2*var(--pv,8px) - var(--leg,26px))/.86))}
+.via::before{content:"";position:absolute;inset:0;background:var(--letra);transform:translateY(101%);transition:transform var(--padrao) var(--curva)} .via>*{position:relative}
+.via>b{font:800 var(--fv)/.86 Titulo,Impact,sans-serif;letter-spacing:-.02em} .via>span{display:flex;gap:28px;font-weight:600;line-height:24px} .via>span:not(:has(a)),.via>span a,.local em{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em;text-decoration-skip-ink:none} .via>span a{display:flex;align-items:center;min-height:44px;margin:-10px 0}
+a.via:active,.via:has(a:active){color:var(--campo)} a.via:active::before,.via:has(a:active)::before{transform:none} a.via:focus-visible,.local:focus-visible{outline-offset:-7px}
+@media (hover:hover){a.via:hover,.via:has(a:hover){color:var(--campo)} a.via:hover::before,.via:has(a:hover)::before{transform:none} .local:hover{color:var(--ouro)}}
+.local{display:block;padding:12px var(--m) 12px;transition:color var(--padrao) var(--curva)} .local b{display:block;font:800 min(var(--lc2),9svh)/.95 Titulo,Impact,sans-serif;letter-spacing:-.02em;white-space:nowrap} .local span{display:flex;justify-content:space-between;gap:16px;margin-top:4px;color:var(--palha-2)} .local em{font-style:normal;font-weight:600;color:var(--palha)} .local:active{color:var(--ouro)}
+/* a folha do Agendar: os mesmos caminhos, de qualquer ponto da página */
+.folha{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:100svh;border:0;background:var(--tinta);color:var(--palha);overflow-y:auto;overscroll-behavior:contain} .folha[open]{animation:sobe var(--marca) var(--curva)} .folha::backdrop{background:var(--tinta);opacity:.62}
+.folha .linha{padding:8px var(--m);font-weight:600} .folha .linha button{min-width:44px;min-height:44px;font-weight:600;text-align:right} .folha .vias{--campo:var(--tinta);--letra:var(--palha);grid-auto-rows:var(--alto);--alto:max(88px,min(15.5svh,132px));--leg:36px}
+.time.fora :is(span,i){animation-play-state:paused!important}
 
 /* ---------- filme: um plano só. A parede é palha, o balcão é tinta e nunca sai do lugar ---------- */
 .filme{--bal:max(162px,calc(var(--t) + 62px));--tt:58px;--lt:2.9;--ca:min(44vw,25cqh);--vao:10px;--tw:min(calc(100cqw - 2*var(--m)),calc(var(--ca)*2.1 + 2*var(--vao)))}
@@ -49,14 +64,14 @@ section{position:relative;overflow-x:clip}
 .palco{position:sticky;top:0;height:100lvh;min-height:480px;display:flex;flex-direction:column;overflow:clip}
 .parede{flex:1;min-height:0;position:relative;container-type:size;overflow:clip;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .balcao{position:relative;z-index:5;height:calc(var(--bal) + var(--pe) + var(--sobra));flex:none}
-.topo,.nomes,.painel{transition:opacity .16s linear,visibility 0s .16s;opacity:0;visibility:hidden}
-[data-ato=capa] .na-capa,[data-ato=barbeiro] .no-barbeiro,[data-ato=corte] .no-corte{opacity:1;visibility:visible;transition:opacity .2s linear .16s}
-.topo{position:absolute;z-index:4;inset:0 0 auto;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:10px var(--m) 0;line-height:1.2}
+.topo,.nomes,.painel{transition:opacity var(--rapido) linear,visibility 0s var(--rapido);opacity:0;visibility:hidden}
+[data-ato=capa] .na-capa,[data-ato=barbeiro] .no-barbeiro,[data-ato=corte] .no-corte{opacity:1;visibility:visible;transition:opacity var(--padrao) linear var(--rapido)}
+.topo{position:absolute;z-index:4;inset:0 0 auto;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:12px var(--m) 0;line-height:1.2}
 .topo img{width:80px;height:auto;grid-row:1/3} .topo b{font-weight:600;align-self:end} .topo span{align-self:start}
 .quadra{position:absolute;left:0;top:0;height:100%;fill:none;stroke:var(--linha);will-change:transform;pointer-events:none}
-.nomes{position:absolute;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;padding:6px var(--m) 0}
+.nomes{position:absolute;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;padding:8px var(--m) 0}
 .nomes button{font-weight:600;min-height:44px;position:relative;white-space:nowrap}
-.nomes button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:4px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .2s var(--curva)}
+.nomes button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:4px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--padrao) var(--curva)}
 [aria-current=true]::after{transform:none!important}
 .so-largo{display:none}
 .camada{position:absolute;inset:0;will-change:transform;pointer-events:none}
@@ -65,7 +80,7 @@ section{position:relative;overflow-x:clip}
 /* a escalação: cinco cartas em formação. Ouro em cima, tinta embaixo, um corte de navalha no canto */
 .time{position:absolute;left:0;right:0;bottom:var(--vao);width:var(--tw);margin-inline:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:var(--vao)}
 .carta{position:relative;text-align:left;height:var(--ca);grid-column:span 2;perspective:900px;container-type:size;will-change:transform} .carta:first-child{grid-column:2/4}
-.carta span{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .2s var(--curva)} .time:not(.pronto) .carta span{animation:vira .55s var(--curva) calc(.25s + var(--i)*.13s) both} @keyframes vira{from{transform:rotateY(180deg)}}
+.carta span{position:absolute;inset:0;transform-style:preserve-3d;transition:transform var(--padrao) var(--curva)} .time:not(.pronto) .carta span{animation:vira .55s var(--curva) calc(.25s + var(--i)*.13s) both} @keyframes vira{from{transform:rotateY(180deg)}}
 .carta i{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--ouro);--k:14cqw;clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% var(--k),100% 100%,var(--k) 100%,0 calc(100% - var(--k)));font-style:normal}
 /* o Safari mostra o avesso mesmo com backface-visibility: a opacidade troca o lado quando a carta está de perfil (20% do tempo, nesta curva) */
 .carta .verso{transform:rotateY(180deg);opacity:0} .time:not(.pronto) .carta :is(.verso,.frente){animation:.55s linear calc(.25s + var(--i)*.13s) both} .time:not(.pronto) .carta .verso,.carta[aria-pressed=true] .verso{animation-name:avesso} .time:not(.pronto) .carta .frente,.carta[aria-pressed=true] .frente{animation-name:direito} .carta[aria-pressed=true] :is(.verso,.frente){animation-duration:.5s;animation-timing-function:linear}
@@ -74,7 +89,7 @@ section{position:relative;overflow-x:clip}
 .carta b{position:absolute;inset:auto 0 0;height:27cqh;display:flex;align-items:center;justify-content:center;background:var(--tinta);color:var(--palha);font:800 27cqw/1 Titulo,Impact,sans-serif;letter-spacing:-.01em;padding-bottom:.06em}
 @media (hover:hover){.carta:hover span{transform:translateY(-8px)}}
 .time.escolhido .frente{background:var(--palha-2)} .time.escolhido [aria-pressed=true] .frente{background:var(--ouro)} .carta[aria-pressed=true] span{animation:revira .5s var(--curva);transform:translateY(-8px)} @keyframes revira{from{transform:rotateY(180deg)}}
-.pessoa .voz{position:absolute;left:var(--m);white-space:nowrap;font-size:min(calc((100cqw - 2*var(--m))/var(--l)),calc(50cqh - 82px));will-change:transform}
+.pessoa .voz{position:absolute;left:var(--m);white-space:nowrap;font-size:min(calc((100cqw - 2*var(--m))/var(--l)),calc(50cqh - 98px));will-change:transform}
 .pessoa .voz{bottom:calc(70cqh - .2em)}
 .pessoa .corpo{position:absolute;inset:0;will-change:transform;}
 .pessoa img{position:absolute;left:50%;height:calc(74cqh*var(--e)/var(--r));width:auto;bottom:calc(74cqh*var(--e)/var(--r)*(var(--r) - 1));transform:translateX(-50%)}
@@ -82,38 +97,38 @@ section{position:relative;overflow-x:clip}
 .rolo{position:absolute;inset:0 0 calc(2*var(--ca) + 3*var(--vao));overflow:clip;pointer-events:none;--lh:max(44px,calc((100cqh - 2*var(--ca) - 3*var(--vao))/3));font-size:min(calc((100cqw - 2*var(--m) - 12px)/var(--l,5.8)),calc(var(--lh)*.94))}
 .faixa{position:absolute;left:0;right:var(--m);top:50%;height:var(--lh);margin-top:calc(var(--lh)/-2);background:var(--ouro);--k:14px;clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% var(--k),100% 100%,0 100%);will-change:transform}
 .lista{position:absolute;left:0;top:50%;will-change:transform}
-.lista button{display:flex;align-items:center;height:var(--lh);padding:.05em 0 0 var(--m);font:800 1em/1 Titulo,Impact,sans-serif;letter-spacing:-.02em;white-space:nowrap;color:var(--palha-3);transition:color .2s var(--curva)} .lista button[aria-current=true]{color:var(--tinta)}
+.lista button{display:flex;align-items:center;height:var(--lh);padding:.05em 0 0 var(--m);font:800 1em/1 Titulo,Impact,sans-serif;letter-spacing:-.02em;white-space:nowrap;color:var(--palha-3);transition:color var(--padrao) var(--curva)} .lista button[aria-current=true]{color:var(--tinta)}
 [data-ato=corte] .lista button{pointer-events:auto}
 .painel{position:absolute;inset:0 0 auto;height:var(--bal);display:flex;flex-direction:column;justify-content:space-between}
 .identidade{padding:calc(var(--t)*.2) var(--m) 0;white-space:nowrap}
 /* célula: o contato inteiro é o alvo, com o dado à vista. Inverte o campo quando o cursor chega */
 .cels{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:2px solid}
-.cel{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:10px var(--m);white-space:nowrap;transition:background-color .2s var(--curva),color .2s var(--curva)} .cel+.cel{border-left:2px solid var(--palha)}
+.cel{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px var(--m);white-space:nowrap;transition:background-color var(--padrao) var(--curva),color var(--padrao) var(--curva)} .cel+.cel{border-left:2px solid var(--palha)}
 .cel b{font:800 var(--pc,26px)/1 Titulo,Impact,sans-serif;letter-spacing:-.01em} .cel span{display:none}
 .ouro{background:var(--ouro);color:var(--tinta)}
 @media (hover:hover){.cel:hover{background:var(--palha);color:var(--tinta)}}
-.valores{padding:14px var(--m) 0}
+.valores{padding:16px var(--m) 0}
 .valores{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between}
 .valores div{display:flex;flex-direction:column-reverse}
-.valor{font:800 var(--p6)/.8 Titulo,Impact,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.valor{font:800 var(--p6)/.8 Titulo,Impact,sans-serif;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .valor .n{display:inline-block} .valor small{font-size:.36em;letter-spacing:0;vertical-align:1.02em;margin-right:.14em}
 .valores dt{margin-top:8px}
 .linha{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
-.dupla .valor{font-size:var(--pd,54px);line-height:.94} .dupla dt{margin-top:6px} .dupla i{font-style:normal;font-size:.6em;margin:0 .16em}
+.dupla .valor{font-size:var(--pd,54px);line-height:.94} .dupla dt{margin-top:8px} .dupla i{font-style:normal;font-size:.6em;margin:0 .16em}
 
 /* ---------- preços ---------- */
 .precos{padding:72px var(--m) 72px}
 .trio{width:100%;border-collapse:collapse;margin-top:48px;table-layout:fixed}
 .trio th{text-align:left;font-weight:600}
-.trio thead th{padding:0 12px 12px 0;vertical-align:bottom;line-height:1.25} .trio thead tr{border-bottom:4px solid}
-.trio tbody th{padding:20px 0 6px;font-weight:400}
+.trio thead th{position:relative;padding:0 12px 16px 0;vertical-align:bottom;line-height:1.25} .trio thead th::after{content:"";position:absolute;left:0;right:-1px;bottom:0;height:4px;background:currentColor} .trio thead th:last-child::after{right:0}
+.trio tbody th{padding:20px 0 4px;font-weight:400}
 .trio td{padding-bottom:16px;position:relative}
-.trio td::after,.grupos li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:left;transition:transform .7s var(--curva)} .trio td+td::after{transition-delay:.12s} .trio td+td+td::after{transition-delay:.24s}
+.trio td::after,.grupos li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:left;transition:transform .7s var(--curva)} .trio td:not(:last-child)::after{right:-1px} .trio td+td::after{transition-delay:.12s} .trio td+td+td::after{transition-delay:.24s}
 .espera td::after,li.espera::after{transform:scaleX(0)}
 .grupos{margin-top:64px;display:grid;gap:56px}
 .grupos h3{font-size:var(--p5);line-height:.9;padding-bottom:12px;border-bottom:4px solid}
-.grupos li{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0 9px;position:relative}
-.grupos b{font:800 var(--p3)/1 Titulo,Impact,sans-serif}
+.grupos li{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 8px;position:relative}
+.grupos b{font:800 var(--p3)/1 Titulo,Impact,sans-serif;font-variant-numeric:tabular-nums}
 .grupos b small{font-size:.6em;margin-right:.2em}
 
 /* ---------- clube ---------- */
@@ -121,9 +136,9 @@ section{position:relative;overflow-x:clip}
 .clube h2{font-size:calc((100vw - 2*var(--m))/2.72)}
 .clube p{margin-top:32px;max-width:26em;text-wrap:pretty}
 .planos{margin-top:48px;border-top:4px solid}
-.planos a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;padding:18px 0 14px;border-bottom:1px solid} .planos em{font-style:normal;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
+.planos a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;padding:16px 0 12px;border-bottom:1px solid} .planos em{font-style:normal;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
 .planos b{display:block;font:800 var(--p4)/.95 Titulo,Impact,sans-serif;letter-spacing:-.01em}
-.planos span{flex:0 0 100%;text-wrap:balance;margin-top:6px;color:var(--palha-2)}
+.planos span{flex:0 0 100%;text-wrap:balance;margin-top:8px;color:var(--palha-2)}
 .poste{display:none;position:absolute;top:0;bottom:0;right:0;width:26vw;overflow:hidden;background:var(--palha)}
 .poste svg{position:absolute;left:0;top:-120%;width:100%;height:340%;will-change:transform}
 
@@ -139,10 +154,10 @@ section{position:relative;overflow-x:clip}
 .camera::after{content:"";position:absolute;left:-300vw;width:calc(300vw + 4.4%);top:59.35%;height:1.2%;background:var(--tinta)}
 .camera img{position:relative;width:100%;height:100%}
 .porta{position:absolute;left:32.6%;top:33.8%;width:7.5%;height:33.6%;background:var(--tinta);opacity:0}
-.palavras{position:absolute;left:var(--m);bottom:calc(var(--pe) + var(--sobra) + 28px);color:var(--palha);font-size:min(calc((100vw - 2*var(--m))/2.72),24svh);white-space:nowrap} .palavras span{display:block;visibility:hidden;will-change:transform,opacity}
+.palavras{position:absolute;left:var(--m);bottom:calc(var(--pe) + var(--sobra) + 28px);color:var(--palha);font-size:min(calc((100vw - 2*var(--m))/2.72),24svh);white-space:nowrap} .palavras span{display:block;visibility:hidden;overflow:hidden;margin:-.12em -.05em -.2em;padding:.12em .05em .2em} .palavras i{display:block;font-style:normal;transform:translateY(116%)} .palavras.chegou span{visibility:visible} .palavras.chegou i{transform:none;transition:transform .6s var(--curva) calc(var(--i)*.08s)}
 .dentro{padding:24px var(--m) calc(var(--pe) + 36px);margin-top:-1px}
 .semana{margin-top:20px;border-top:4px solid}
-.semana div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid;padding:12px 0 10px;color:var(--palha-2)}
+.semana div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid;padding:12px 0 8px;color:var(--palha-2)}
 .semana dd{font:800 var(--p3)/1 Titulo,Impact,sans-serif}
 .semana .hoje{color:var(--palha)} .semana .hoje dt{font-weight:600} .semana .hoje dt::before{content:"Hoje, "}
 .aviso{margin-top:16px;font-weight:600}
@@ -150,17 +165,17 @@ section{position:relative;overflow-x:clip}
 .dentro .nota{margin-top:40px;color:var(--palha-2)}
 
 /* ---------- barra: agendar sempre à mão, sempre no campo oposto ---------- */
-.barra{position:fixed;z-index:10;inset:auto 0 0;display:flex;height:var(--pe);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--palha);color:var(--tinta);transition:background-color .2s var(--curva),color .2s var(--curva)}
+.barra{position:fixed;z-index:10;inset:auto 0 0;display:flex;height:var(--pe);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--palha);color:var(--tinta);transition:background-color var(--padrao) var(--curva),color var(--padrao) var(--curva)}
 .barra.na-palha{background:var(--tinta);color:var(--palha)}
 .barra>*{display:flex;align-items:center;padding-inline:var(--m)}
 .barra .agendar{flex:1;font:800 34px/1 Titulo,Impact,sans-serif;letter-spacing:-.01em;white-space:nowrap}
-.barra .abre{font-weight:600;border-left:2px solid}
+.barra .abre{font-weight:600;border-left:2px solid} .barra .agora{display:none} .barra.aqui .agendar{display:none} .barra.aqui .agora{display:flex;flex:1}
 .barra nav{display:none}
 :is(.barra,.menu) :focus-visible{outline-offset:-6px}
 
 /* ---------- menu ---------- */
 .menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:var(--tinta);color:var(--palha);overflow-y:auto}
-.menu[open]{animation:sobe .28s var(--curva)} @keyframes sobe{from{transform:translateY(100%)}} .menu::backdrop{background:none}
+.menu[open]{animation:sobe var(--marca) var(--curva)} @keyframes sobe{from{transform:translateY(100%)}} .menu::backdrop{background:none}
 .menu ul{padding:28px var(--m) calc(var(--pe) + 24px)}
 .menu li a{display:flex;align-items:center;min-height:44px}
 .menu .voz{font-size:min(calc(var(--t)*.86),12.4svh);line-height:.98}
@@ -172,33 +187,37 @@ section{position:relative;overflow-x:clip}
 @media (min-aspect-ratio:1/1){
   :root{--m:clamp(28px,3.4vw,64px);--barra:72px;--t:min(10.6vw,18svh);--p6:96px;--p5:54px}
   .filme{--bal:138px}
+  .agenda{--lc2:7.4vw} .cabeca{padding:20px var(--m)} .cabeca img{width:96px}
+  .vias{grid-template-columns:var(--x2,59%) calc(var(--x1,72%) - var(--x2,59%)) minmax(0,1fr);grid-auto-rows:auto!important;align-content:stretch} .vias li:nth-child(1){grid-column:1/3} .vias li:nth-child(4){grid-column:2/4} .vias li:nth-child(even){border-left:4px solid}
+  .via{--pv:clamp(10px,2svh,22px)} .via>b{padding-bottom:.12em} .vias li:nth-child(-n+2) .via{--fv:var(--f1)} .vias li:nth-child(n+3) .via{--fv:var(--f2)} .folha .vias{height:min(66svh,620px)}
+  .local{display:flex;align-items:center;justify-content:space-between;padding:clamp(8px,2.2svh,24px) var(--m)} .local span{flex-direction:column;align-items:flex-end;gap:4px;margin:0}
   .topo{padding-top:24px} .topo img{width:96px} .topo span{display:none} .topo b{grid-row:1/3;align-self:center}
   .filme{--vao:16px;--ca:calc((100cqh - 2*24px - var(--vao))/2);--tw:min(41cqw,calc(var(--ca)*1.95 + 2*var(--vao)))} .time{left:auto;right:var(--m);bottom:24px;margin:0}
   .detalhe{bottom:auto;top:50%;margin-top:-.86em;font-size:min(calc((100cqw - 2*var(--m) - var(--tw) - 40px)/var(--lt)),36cqh)}
-  .nomes{justify-content:flex-start;gap:40px;padding-top:14px}
+  .nomes{justify-content:flex-start;gap:40px;padding-top:16px}
   .pessoa .voz{bottom:auto;top:52%;margin-top:-.42em}
   .pessoa .voz{font-size:min(calc(58cqw/var(--l)),86cqh)}
   .pessoa img{left:70%;height:calc(92cqh*var(--e)/var(--r));bottom:calc(92cqh*var(--e)/var(--r)*(var(--r) - 1))}
   .rolo{bottom:0;right:calc(var(--m) + var(--tw) + 28px);--lh:20cqh;font-size:min(calc((100cqw - 2*var(--m) - var(--tw) - 28px - 24px)/var(--l,5.8)),calc(var(--lh)*.94))} .faixa{right:0;--k:26px}
   .painel{flex-direction:row} .painel .identidade{padding:0 0 0 var(--m);margin:0 auto 0 0;align-self:center;font-size:min(calc(var(--bal)*.8),calc((100vw - var(--m) - var(--lc,700px))/3.9));transform:translateY(.05em)}
-  .painel .cels{border-top:0} .painel .cel{--pc:40px;padding:12px clamp(20px,2.2vw,40px);border-left:2px solid var(--palha)} .cel span{display:block;margin-top:6px} .painel .cel:last-child{padding-right:var(--m)}
+  .painel .cels{border-top:0} .painel .cel{--pc:40px;padding:12px clamp(20px,2.2vw,40px);border-left:2px solid var(--palha)} .cel span{display:block;margin-top:8px} .painel .cel:last-child{padding-right:var(--m)}
   .valores{gap:72px;padding:0 0 0 var(--m);align-content:center} .dupla{--pd:96px} .dupla .valor{line-height:.8} .no-barbeiro .cels,.no-corte .cels{margin-left:auto}
   .precos{padding-block:120px 140px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
-  .precos h2{grid-column:1/5;position:sticky;top:64px;align-self:start} .trio{grid-column:5/-1;margin-top:0} .trio .valor{font-size:clamp(96px,9vw,170px)} .trio tbody th{padding-top:28px} .trio td{padding-bottom:26px} .grupos{grid-column:5/-1;grid-template-columns:5fr 3fr;gap:24px}
-  .clube{padding:96px 46vw 150px var(--m)} .clube h2{font-size:var(--t)}
-  .poste{display:block;width:22vw;right:12vw} .deitado{display:none}
+  .precos h2{grid-column:1/5;position:sticky;top:64px;align-self:start} .trio{grid-column:5/-1;margin-top:0} .trio .valor{font-size:clamp(96px,9vw,170px)} .trio tbody th{padding-top:28px} .trio td{padding-bottom:24px} .grupos{grid-column:5/-1;grid-template-columns:5fr 3fr;gap:24px}
+  .clube{padding:96px 36vw 152px var(--m)} .clube h2{font-size:var(--t)}
+  .poste{display:block;width:24vw} .deitado{display:none}
   .planos{margin-top:56px}
   .so-largo{display:inline} .chegada h2{top:48px}
   .chegada{--ch:min(84svh,50vw)} .camera{left:auto;right:0}
   .palavras{bottom:calc(var(--pe) + var(--sobra) + 84px);font-size:min(17vw,25svh)}
   .dentro .cels{margin-inline:0} .dentro .cel:first-child{padding-left:0}
   .dentro{background:none;margin-top:-58svh;padding:0 var(--m) calc(var(--pe) + 84px)} .dentro::before{content:"";position:absolute;z-index:-1;inset:58svh 0 0;background:var(--tinta)} .dentro>div{width:44vw;margin-left:auto}
-  .barra .agendar{flex:0 0 26vw;font-size:40px} .barra .abre{display:none}
+  .barra .agendar{flex:0 0 26vw;font-size:40px} .barra.aqui .agora{flex:0 0 26vw} .barra.aqui nav span{display:none} .barra .abre{display:none}
   .barra nav{display:flex;flex:1;gap:clamp(20px,2.6vw,44px);border-left:2px solid;font-weight:600} .barra nav a{min-width:44px;min-height:44px;display:flex;align-items:center}
   .barra nav span{margin-left:auto}
 }
-@media (min-aspect-ratio:1/1) and (max-height:560px){:root{--barra:56px;--p6:54px;--p3:23px;--t:min(10.6vw,15svh)}.filme{--bal:88px}.barra .agendar{font-size:26px}.topo{padding-top:12px}.topo img{width:64px}.dupla{--pd:54px}.filme{--lc:590px}.painel .cel{--pc:28px}.cel span{margin-top:2px}.chegada h2{top:24px}.nomes{padding-top:0}.pessoa .voz{top:60%;font-size:min(calc(50cqw/var(--l)),64cqh)}.palco{min-height:300px}.valores dt{margin-top:4px}}
-@media (min-width:700px) and (max-aspect-ratio:1/1){:root{--m:36px;--barra:80px;--p1:20px;--p2:30px;--p3:40px;--p4:54px;--p5:72px;--p6:112px}.filme{--bal:calc(var(--t) + 92px);--tt:80px}.topo img{width:104px}.cel{--pc:44px;min-height:80px}.dupla{--pd:96px}.barra .agendar{font-size:48px}.trio td{padding-bottom:28px}}
+@media (min-aspect-ratio:1/1) and (max-height:560px){.agenda{min-height:0} .cabeca{padding:4px var(--m)} .cabeca b,.cabeca p{grid-row:1/3;align-self:center} .cabeca{grid-template-columns:auto auto 1fr} .cabeca img{width:64px} .via{--pv:6px} .folha .vias{height:78svh} .folha .linha{padding-block:0} .local b{font-size:12svh} .local span{flex-direction:row;gap:20px} :root{--barra:56px;--p6:54px;--p3:23px;--t:min(10.6vw,15svh)}.filme{--bal:88px}.barra .agendar{font-size:26px}.topo{padding-top:12px}.topo img{width:64px}.dupla{--pd:54px}.filme{--lc:590px}.painel .cel{--pc:28px}.cel span{margin-top:2px}.chegada h2{top:24px}.nomes{padding-top:0}.pessoa .voz{top:60%;font-size:min(calc(50cqw/var(--l)),64cqh)}.palco{min-height:300px}.valores dt{margin-top:4px}}
+@media (min-width:700px) and (max-aspect-ratio:1/1){.via{--pv:18px;--leg:52px} .cabeca img{width:104px} :root{--m:36px;--barra:80px;--p1:20px;--p2:30px;--p3:40px;--p4:54px;--p5:72px;--p6:112px}.filme{--bal:calc(var(--t) + 92px);--tt:80px}.topo img{width:104px}.cel{--pc:44px;min-height:80px}.dupla{--pd:96px}.barra .agendar{font-size:48px}.trio td{padding-bottom:28px}}
 @media (min-width:1600px) and (min-aspect-ratio:1/1){:root{--p1:20px;--p2:26px;--p3:36px;--p4:48px;--p6:112px;--barra:80px}.filme{--bal:164px}.painel .cel{--pc:48px}.dupla{--pd:112px}}
 @media (max-width:359px){.filme{--bal:152px}.cel{--pc:22px}.cel+.cel{padding-inline:12px}.dupla{--pd:44px}.valores{--p6:60px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -208,7 +227,13 @@ section{position:relative;overflow-x:clip}
 <a class="pular tinta" href="#barbeiros">Pular para os barbeiros</a>
 
 <main>
-<section class="filme" id="inicio" aria-label="Barbeiros e cortes">
+<section class="agenda" id="inicio" aria-label="Agendar">
+  <header class="cabeca"><img src="imagens/marca-tinta.webp" width="189" height="71" alt=""><b>Barbearia Ottoni</b><p id="agende-por">Agende por</p></header>
+  <ul class="vias" data-vias data-campo="palha" aria-labelledby="agende-por"></ul>
+  <a class="local tinta" data-link="rota" data-campo="tinta"><b>Thales Chagas, 472</b><span>Názia, Vespasiano<em>Como chegar</em></span></a>
+</section>
+
+<section class="filme" id="filme" aria-label="Barbeiros e cortes">
   <div class="palco" id="palco" data-ato="capa" data-campo="tinta">
     <div class="parede" id="parede">
       <svg class="quadra" id="quadra" aria-hidden="true"></svg>
@@ -246,7 +271,7 @@ section{position:relative;overflow-x:clip}
     <i class="solo" data-campo="palha"></i><i class="solo piso" data-campo="tinta"></i>
     <h2 id="t-casa"><span class="oculto">Onde fica: Av. </span>Thales<br>Chagas, <br class="so-largo">472</h2>
     <div class="camera" id="camera"><img src="imagens/casa.webp" width="1412" height="970" alt="Fachada da Ottoni: totem e letreiro pretos, porta de vidro e poste de barbeiro" loading="lazy"><div class="porta" id="porta"></div></div>
-    <p class="voz palavras" id="palavras"><span>Barba,</span><span>cabelo</span><span>&amp; bigode.</span></p>
+    <p class="voz palavras" id="palavras"><span><i>Barba,</i></span><span style="--i:1"><i>cabelo</i></span><span style="--i:2"><i>&amp; bigode.</i></span></p>
   </div>
 </section>
 <section class="dentro tinta" data-campo="tinta" aria-label="Endereço e horário">
@@ -260,11 +285,16 @@ section{position:relative;overflow-x:clip}
 </section>
 </main>
 
-<div class="barra" id="barra">
-  <a class="agendar" data-link="agendar">Agendar horário</a>
+<div class="barra aqui" id="barra">
+  <span class="agora" data-estado></span><button class="agendar" data-agendar aria-haspopup="dialog">Agendar horário</button>
   <nav aria-label="Seções"><a href="#barbeiros">Barbeiros</a><a href="#cortes">Cortes</a><a href="#precos">Preços</a><a href="#clube">Clube</a><a href="#casa">Onde fica</a><span data-estado></span></nav>
   <button class="abre" id="abre" aria-haspopup="dialog">Menu</button>
 </div>
+
+<dialog class="folha" id="folha" aria-labelledby="folha-por">
+  <div class="linha"><p id="folha-por">Agende por</p><button id="folha-fechar">Fechar</button></div>
+  <ul class="vias" data-vias aria-labelledby="folha-por"></ul>
+</dialog>
 
 <dialog class="menu" id="menu" aria-label="Menu">
   <ul>
@@ -282,8 +312,13 @@ section{position:relative;overflow-x:clip}
     agendar: "https://agendamentos.bestbarbers.app/barbershop/ottoni",
     whatsapp: "https://wa.me/" + WHATS,
     instagram: "https://www.instagram.com/barbeariaottoni/",
-    rota: "https://www.google.com/maps/dir/?api=1&destination=Av.+Thales+Chagas,+472,+Vespasiano+-+MG,+33200-000"
+    google: "https://www.google.com/maps/search/?api=1&query=Barbearia+Ottoni&query_place_id=ChIJkXmmsZmHpgARD45dNX_N-Eg",
+    iphone: "https://apps.apple.com/br/app/barbearia-ottoni/id6504045889",
+    android: "https://play.google.com/store/apps/details?id=barbeariaottoni.bestbarbers.app",
+    rota: "https://www.google.com/maps/dir/?api=1&destination=Barbearia+Ottoni,+Av.+Thales+Chagas,+472,+Vespasiano+-+MG&destination_place_id=ChIJkXmmsZmHpgARD45dNX_N-Eg"
   };
+  // por onde agendar, na ordem que o Igor falou: o nome, o que acontece ao tocar e o endereço
+  const VIAS = [["WhatsApp","Fale com a recepção","whatsapp"], ["Site","Escolha o dia e a hora","agendar"], ["Aplicativo","","loja"], ["Google","Telefone, fotos e avaliações","google"]];
   // horário por dia da semana (0 = domingo), como na página de agendamento
   const HORARIO = [null, ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["08:00","17:00"]];
   // dias em que a casa fecha fora do normal, no formato "2027-02-09"
@@ -345,6 +380,17 @@ section{position:relative;overflow-x:clip}
   };
   relogio(); setInterval(relogio, 30000);
 
+  // ---------- por onde agendar: na primeira tela e na folha do Agendar. O aplicativo vai para a loja do aparelho; no computador, mostra as duas ----------
+  const ap = navigator.userAgent, loja = /Android/i.test(ap) ? "android" : /iPhone|iPad|iPod/.test(ap) || /Macintosh/.test(ap) && navigator.maxTouchPoints > 1 ? "iphone" : "", fora = (h, m) => `<a ${m} target="_blank" rel="noopener" href="${esc(h)}">`;
+  todos("[data-vias]").forEach(u => u.innerHTML = VIAS.map(([n, d, l]) => { const app = l === "loja", h = l === "whatsapp" ? zap("Oi! Quero agendar um horário.") : LINKS[app ? loja : l];
+    return `<li>${app && !loja ? `<div class="via"><b>${n}</b><span>${fora(LINKS.iphone, 'aria-label="Aplicativo para iPhone"')}iPhone</a>${fora(LINKS.android, 'aria-label="Aplicativo para Android"')}Android</a></span></div>` : `${fora(h, 'class="via"')}<b>${n}</b><span>${app ? (loja === "iphone" ? "Baixe na App Store" : "Baixe no Google Play") : d}</span></a>`}</li>`; }).join(""));
+  // no computador, "WhatsApp Site" e "Aplicativo Google" enchem a largura; se não couber na altura, encolhem juntas
+  const comporVias = u => { const li = u.firstElementChild, w = document.documentElement.clientWidth, alto = parseFloat(getComputedStyle(u).height); if (innerWidth < innerHeight) { if (!u.closest(".folha")) u.style.setProperty("--alto", (alto / 4 - 4).toFixed(1) + "px"); return; }
+    const c = getComputedStyle(li.firstElementChild), m = parseFloat(c.paddingLeft), pv = parseFloat(c.paddingTop), l = VIAS.map(v => largura(v[0])), linha = u.querySelector(".via>span").offsetHeight, f = [l[0] + l[1], l[2] + l[3]].map(x => (w - 4 * m - 6) / x), k = Math.min(1, (alto - 2 * (2 * pv + linha + 4 + 10)) / ((f[0] + f[1]) * .98));
+    // a divisa cai onde a palavra termina, mas nenhuma casa fica menor que a própria legenda
+    const cabe = i => { const s = u.querySelectorAll(".via>span")[i], g = document.createRange(); g.selectNodeContents(s); return g.getBoundingClientRect().width + 8 + 2 * m; };
+    f.forEach((v, i) => { const [e, d] = l.slice(2 * i, 2 * i + 2), x = Math.min(w - cabe(2 * i + 1), e / (e + d) * (w - 4 * m - 4) + 2 * m); u.style.setProperty("--f" + (i + 1), Math.min(v * k, (x - 2 * m) / e, (w - x - 2 * m - 4) / d).toFixed(2) + "px"); u.style.setProperty("--x" + (i + 1), x.toFixed(1) + "px"); }); };
+
   // ---------- listas ----------
   const NOMES = ["Corte", "Barba", "Barboterapia"], N = BARBEIROS.length;
   $("nomes").innerHTML = BARBEIROS.map((b, i) => `<button data-vai="${i}">${b.nome}</button>`).join("");
@@ -361,7 +407,7 @@ section{position:relative;overflow-x:clip}
   $("time").lastElementChild.addEventListener("animationend", () => $("time").classList.add("pronto"), { once: true });
   // ---------- roteiro do filme, em telas de rolagem ----------
   const INI = 1, PASSO = .56, FIM_B = INI + (N - 1) * PASSO + .34, CAB = FIM_B + .5, TROCA = .3, FIM = CAB + CORTES.length * TROCA;
-  const filme = $("inicio"), palco = $("palco");
+  const filme = $("filme"), palco = $("palco");
   filme.style.height = `calc(100svh*${FIM.toFixed(3)} + 100lvh)`;
   const falado = b => `<h3>${b.nome}</h3><p>${NOMES.map((n, k) => n + " " + FAIXAS[b.faixa][1][k] + " reais").join(", ")}.</p>`;
   const marcos = [["barbeiros", INI + .04, "<h2>Barbeiros</h2>"], ...BARBEIROS.map((b, i) => [b.id, INI + i * PASSO + .04, falado(b)]), ["cortes", CAB + .02, `<h2>Cortes</h2><p>${CORTES.map(c => c[0]).join(", ")}.</p>`]];
@@ -383,25 +429,25 @@ section{position:relative;overflow-x:clip}
   const seg = (a, b, v) => entre(0, 1, (v - a) / (b - a)), macio = k => k * k * (3 - 2 * k), corre = (a, b, v) => { const k = seg(a, b, v); return calmo.matches ? +(k > .5) : macio(k); };
   const pessoas = todos(".pessoa").map(p => ({ p, voz: p.querySelector(".voz"), corpo: p.querySelector(".corpo") })), numeros = todos(".n"), abas = todos("button", $("nomes"));
   const T = (e, x, y, s) => e.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)` + (s === undefined ? "" : ` scale(${s.toFixed(4)})`);
-  let giro = 0, k0 = 0, W = 1, A = 1, H = 1, topoCasa = 0, topoClube = 0, cam = {}, vis = 0, arr = 0, solto = true, px = 0, pxAlvo = 0, atual = -1, fimCasa = false;
+  let topoFilme = 0, giro = 0, k0 = 0, W = 1, A = 1, H = 1, topoCasa = 0, topoClube = 0, cam = {}, vis = 0, arr = 0, solto = true, px = 0, pxAlvo = 0, atual = -1, fimCasa = false;
   const qual = s => entre(0, N - 1, Math.floor((s - INI) / PASSO + .5));
-  const desenhar = () => { const s = vis / H, L = largo();
+  const desenhar = () => { const s = (vis - topoFilme) / H, L = largo();
     if (s < FIM + 1.2) {
       const novo = s < .5 ? "capa" : s < FIM_B + .2 ? "barbeiro" : "corte"; if (novo !== ato) { palco.dataset.ato = ato = novo; escolher(escolhido); }
       // capa: a frase afunda, as cartas descem uma depois da outra e a câmera vai do meio da quadra ao gol
-      const k1 = corre(.08, .44, s), volta = s > FIM_B; $("detalhe").style.visibility = k1 === 1 ? "hidden" : ""; if (k1 < 1) T($("detalhe"), px * 8, k1 * A * (L ? .8 : 1));
-      const some = s > .58 && s < FIM_B + .1; $("time").style.visibility = some ? "hidden" : ""; if (!some) cartas.forEach((c, i) => T(c, px * -6, (volta ? 1 - corre(FIM_B + .1 + i * .035, FIM_B + .36 + i * .035, s) : corre((i + 3) % 5 * .04, .3 + (i + 3) % 5 * .04, s)) * A * 1.05));
+      const k1 = corre(.06, .36, s), volta = s > FIM_B; $("detalhe").style.visibility = k1 === 1 ? "hidden" : ""; if (k1 < 1) T($("detalhe"), px * 8, k1 * A * (L ? .8 : 1));
+      const some = s > .58 && s < FIM_B + .1; $("time").style.visibility = some ? "hidden" : ""; if (!some) cartas.forEach((c, i) => T(c, px * -6, (volta ? 1 - corre(FIM_B + .06 + i * .03, FIM_B + .3 + i * .03, s) : corre((i + 3) % 5 * .04, .3 + (i + 3) % 5 * .04, s)) * A * 1.05));
       // barbeiros: passam por trás do balcão; o nome corre mais que o corpo
-      const x = entre(-.25, N - .75, pos + arr), sobe = 1 - corre(.08, .62, s), sobeN = 1 - corre(.34, .84, s), sai = corre(FIM_B, FIM_B + .28, s);
+      const x = entre(-.25, N - .75, pos + arr), sobe = 1 - corre(.1, .5, s), sobeN = 1 - corre(.24, .62, s), sai = corre(FIM_B, FIM_B + .28, s);
       pessoas.forEach((o, i) => { const d = i - x, ve = Math.abs(d) < 1.04 && s > .08 && sai < 1; o.p.style.visibility = ve ? "visible" : "hidden"; if (!ve) return; if (!i) o.voz.style.visibility = sobeN === 1 ? "hidden" : "";
         T(o.corpo, d * W * (L ? 1 : 1.12) + px * -9, (i ? 0 : sobe) * A + sai * A); T(o.voz, d * W * 1.3 + px * 12, (i ? 0 : sobeN) * A + sai * A * 1.2); });
       const meio = 1 - corre(.08, .8, s), xq = x * W * (L ? 1 : 1.12) + cam.meio * meio, fim = corre(FIM_B, CAB, s); T($("quadra"), -(xq + (cam.meio - xq) * fim), 0);
       const i = solto ? qual(s) : entre(0, N - 1, Math.round(x));
-      if (i !== atual) { const troca = atual >= 0 && !calmo.matches; atual = i; numeros.forEach((n, k) => { const v = "" + FAIXAS[BARBEIROS[i].faixa][1][k]; if (n.textContent === v) return; n.textContent = v; if (troca) n.animate([{ transform: "translateY(38%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, delay: k * 40, easing: "cubic-bezier(.2,0,0,1)", fill: "backwards" }); });
+      if (i !== atual) { const troca = atual >= 0 && !calmo.matches; atual = i; numeros.forEach((n, k) => { const v = "" + FAIXAS[BARBEIROS[i].faixa][1][k]; if (n.textContent === v) return; n.textContent = v; if (troca) n.animate([{ transform: "translateY(38%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200, delay: k * 40, easing: "cubic-bezier(.2,0,0,1)", fill: "backwards" }); });
         abas.forEach((e, k) => e.setAttribute("aria-current", k === i)); $("escolher-com").textContent = "Com o " + BARBEIROS[i].nome; }
       // cortes: a faixa entra pela esquerda, os nomes sobem de trás do balcão e as cartas voltam para o meio da quadra
-      const k6 = corre(FIM_B + .1, CAB - .04, s); $("rolo").style.visibility = k6 ? "" : "hidden";
-      if (k6) { mostrarCorte(entre(0, NC - 1, Math.floor((s - CAB) / TROCA))); T($("faixa"), (k6 - 1) * W, 0); T($("lista"), 0, (1 - corre(FIM_B + .16, CAB, s)) * A - (roda + FORA + .5) * cam.linha); }
+      const k6 = corre(FIM_B + .06, FIM_B + .36, s); $("rolo").style.visibility = k6 ? "" : "hidden";
+      if (k6) { mostrarCorte(entre(0, NC - 1, Math.floor((s - CAB) / TROCA))); T($("faixa"), (k6 - 1) * W, 0); T($("lista"), 0, (1 - corre(FIM_B + .1, FIM_B + .42, s)) * A - (roda + FORA + .5) * cam.linha); }
     }
     if (giro && vis > topoClube - 1.4 * H && vis < topoClube) T($("deitado"), -k0 - (calmo.matches ? 0 : (vis - topoClube + 2 * H) * .4 % giro), 0);
     if (vis > topoClube - 1.2 * H && vis < topoCasa) T($("poste"), 0, calmo.matches ? 0 : (vis - topoClube) * .5 % cam.listra);
@@ -409,8 +455,9 @@ section{position:relative;overflow-x:clip}
     const q = (vis - topoCasa) / H; if (q > -1.1) { if (q > 1.9 && fimCasa) return; fimCasa = q > 1.9; const lado = corre(-.55, .3, q), k = corre(L ? .08 : .26, 1.18, q), e = Math.pow(cam.S, k), foco = 1 - Math.pow(1 - k, 3);
       const X = cam.x + (L ? 0 : -cam.pan * lado) + px * -6 * (1 - k), dx = X + cam.dx, dy = cam.y + cam.dy, cx = dx + (W / 2 - dx) * foco, cy = dy + (H / 2 - dy) * foco;
       T($("camera"), cx - cam.dx * e - cam.x, cy - cam.dy * e - cam.y, e); $("porta").style.opacity = seg(.3, .56, k); $("porta").style.transform = `scale(${(1 + 1.6 * seg(.5, 1, k)).toFixed(3)})`; const h = $("t-casa"), kk = corre(.2, .62, q); T(h, 0, kk * H * .5); h.style.visibility = kk === 1 ? "hidden" : "";
-      palavras.forEach((p, i) => { const v = corre(.8 + i * .09, .98 + i * .09, q); p.style.visibility = v ? "visible" : "hidden"; p.style.opacity = v; T(p, 0, (1 - v) * H * .06); }); } };
-  const palavras = todos("span", $("palavras")), largo = () => innerWidth >= innerHeight;
+      // a frase só entra quando a porta já cobriu a tela inteira, e entra de uma vez: a página nunca para com meia letra por cima da foto
+      const z = e * (1 + 1.6 * seg(.5, 1, k)); $("palavras").classList.toggle("chegou", Math.min(cam.w * .075 * z / W, cam.h * .336 * z / H) >= 1.02); } };
+  const largo = () => innerWidth >= innerHeight;
 
   // quadra de futsal em escala de cartaz: cinco barbeiros, cinco lugares, uma câmera que vai de gol a gol
   const riscar = () => { const L = largo(), passoW = W * (L ? 1 : 1.12), cx = W * (L ? .7 : .5), q = $("quadra"), g = Math.max(4, A * .009), m = $("detalhe").offsetLeft * .45, x0 = m, x1 = passoW * (N - 1) + W - m, xm = cx + passoW * ((N - 1) / 2), y0 = -A * .06, y1 = A * 1.3, ym = A * .56, r = A * .40, d = A * .62, gol = A * .17;
@@ -423,7 +470,7 @@ section{position:relative;overflow-x:clip}
     vis = calmo.matches || Math.abs(alvo - vis) > H * 2.4 ? alvo : vis + (alvo - vis) * g; if (solto) arr += -arr * g; px += (pxAlvo - px) * (1 - Math.exp(-dt / 160));
     roda = calmo.matches || Math.abs(corte - roda) < .002 ? corte : roda + (corte - roda) * (1 - Math.exp(-dt / 70));
     // mola crítica, em passos curtos: sai macia, chega e para
-    const meta = qual(vis / H); if (calmo.matches) { pos = meta; vel = 0; } else { for (let r = dt / 1000; r > 0; r -= .008) { const h = Math.min(r, .008); vel += ((meta - pos) * 190 - vel * 27.6) * h; pos += vel * h; } if (Math.abs(meta - pos) < .0006 && Math.abs(vel) < .01) { pos = meta; vel = 0; } }
+    const meta = qual((vis - topoFilme) / H); if (calmo.matches) { pos = meta; vel = 0; } else { for (let r = dt / 1000; r > 0; r -= .008) { const h = Math.min(r, .008); vel += ((meta - pos) * 190 - vel * 27.6) * h; pos += vel * h; } if (Math.abs(meta - pos) < .0006 && Math.abs(vel) < .01) { pos = meta; vel = 0; } }
     const quieto = pos === meta && roda === corte && Math.abs(alvo - vis) < .3 && Math.abs(pxAlvo - px) < .002 && (!solto || Math.abs(arr) < .0005); if (quieto) { vis = alvo; if (solto) arr = 0; }
     desenhar(); rodando = !quieto || roda !== corte; if (rodando) requestAnimationFrame(quadro); };
   const acorda = () => { if (!rodando) { rodando = true; antes = performance.now(); requestAnimationFrame(quadro); } };
@@ -439,16 +486,16 @@ section{position:relative;overflow-x:clip}
   $("lista").addEventListener("click", e => { const b = e.target.closest("[data-corte]"); if (b) aoCorte(+b.dataset.corte); });
   $("lista").addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) aoCorte(+e.target.dataset.corte); });
   $("escolher").addEventListener("click", e => { e.preventDefault(); escolhido = atual; aoCorte(0); });
-  addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d || e.target.closest("dialog") || scrollY > filme.offsetTop + FIM * H) return; e.preventDefault(); passo(d); });
+  addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d || e.target.closest("dialog") || scrollY < filme.offsetTop - H * .4 || scrollY > filme.offsetTop + FIM * H) return; e.preventDefault(); passo(d); });
   let toque = null; const parede = $("parede");
   parede.addEventListener("pointerdown", e => { if (e.target.closest("button,a")) return; toque = { x: e.clientX, d: 0 }; });
   addEventListener("pointermove", e => { if (!toque) return; toque.d = e.clientX - toque.x; if (Math.abs(toque.d) > 8 && ato === "barbeiro") { solto = false; arr = -toque.d / W; acorda(); } });
   const largar = e => { if (!toque) return; const d = toque.d, t = toque; toque = null; solto = true; acorda(); if (e.type === "pointerup" && Math.abs(d) > 40 && ato === "barbeiro") passo(d < 0 ? 1 : -1); };
   addEventListener("pointerup", largar); addEventListener("pointercancel", largar);
 
-  const medir = () => { k0 = $("deitado").parentElement.offsetHeight; W = palco.offsetWidth; H = (filme.offsetHeight - palco.offsetHeight) / FIM; A = parede.offsetHeight; topoCasa = $("casa").offsetTop; topoClube = $("clube").offsetTop;
+  const medir = () => { todos("[data-vias]").forEach(comporVias); topoFilme = filme.offsetTop; k0 = $("deitado").parentElement.offsetHeight; W = palco.offsetWidth; H = (filme.offsetHeight - palco.offsetHeight) / FIM; A = parede.offsetHeight; topoCasa = $("casa").offsetTop; topoClube = $("clube").offsetTop;
     const c = $("camera"), w = c.offsetWidth, h = c.offsetHeight, x = c.offsetLeft, y = c.offsetTop, dx = w * .3635, dy = h * .505;
-    cam = { x, y, dx, dy, pan: Math.max(0, x + dx - W * .5), S: Math.max(W * 1.35 / (w * .075), H * 1.35 / (h * .336)) / 2.4, meio: W * ((largo() ? 1 : 1.12) * (N - 1) / 2 + (largo() ? .7 : .5)) - $("time").offsetLeft - $("time").offsetWidth / 2, listra: Math.min(300, 2.4 * $("poste").parentElement.offsetWidth), linha: botoes[0].offsetHeight };
+    cam = { x, y, w, h, dx, dy, pan: Math.max(0, x + dx - W * .5), S: Math.max(W * 1.35 / (w * .075), H * 1.35 / (h * .336)) / 2.4, meio: W * ((largo() ? 1 : 1.12) * (N - 1) / 2 + (largo() ? .7 : .5)) - $("time").offsetLeft - $("time").offsetWidth / 2, listra: Math.min(300, 2.4 * $("poste").parentElement.offsetWidth), linha: botoes[0].offsetHeight };
     riscar(); acorda(); };
 
   // fios dos preços: cada linha se desenha uma vez, quando chega
@@ -465,7 +512,12 @@ section{position:relative;overflow-x:clip}
 
   // ---------- menu e endereços ----------
   const menu = $("menu"); $("abre").addEventListener("click", () => { menu.showModal(); history.pushState({ menu: 1 }, ""); }); $("fechar").addEventListener("click", () => history.back());
-  menu.addEventListener("cancel", e => { e.preventDefault(); history.back(); }); addEventListener("popstate", () => menu.open && menu.close());
+  const folha = $("folha"), janelas = [menu, folha]; todos("[data-agendar]").forEach(b => b.addEventListener("click", () => { history.pushState({ folha: 1 }, ""); folha.showModal(); comporVias(folha.querySelector(".vias")); }));
+  folha.addEventListener("click", e => { if (e.target === folha && e.clientY < folha.getBoundingClientRect().top || e.target.id === "folha-fechar") history.back(); });
+  janelas.forEach(d => d.addEventListener("cancel", e => { e.preventDefault(); history.back(); })); addEventListener("popstate", () => janelas.forEach(d => d.open && d.close()));
+  // com os caminhos na tela, o Agendar da barra sobra: ela mostra se a casa está aberta. As cartas só viram quando a equipe chega
+  $("time").classList.add("fora"); new IntersectionObserver(es => $("barra").classList.toggle("aqui", es.at(-1).isIntersecting), { rootMargin: "-45% 0px -45% 0px" }).observe($("inicio"));
+  new IntersectionObserver((es, o) => { if (es.at(-1).isIntersecting) { $("time").classList.remove("fora"); o.disconnect(); } }, { threshold: .3 }).observe($("palco"));
   menu.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); menu.close(); history.replaceState(null, "", a.hash); $(a.hash.slice(1)).scrollIntoView({ behavior: "instant" }); });
   const ANTIGOS = { servicos: "precos", planos: "clube" };
   const rota = () => { const [a] = decodeURIComponent(location.hash.slice(1)).split("/"), e = $(ANTIGOS[a] || a); if (e && a !== "inicio") e.scrollIntoView({ behavior: "instant" }); };
